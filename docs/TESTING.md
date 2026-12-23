@@ -7,6 +7,7 @@
 | `RM_RAMAS="código paso"` + `tools/ramas.py` | entorno, PC | Cada decisión que toma un código en un paso |
 | `--rama "código paso[,código paso]"` | opción, PC y Vita | Lo mismo desde `prueba.txt`, y además qué se compara. Sirve para comparar la Vita con el PC línea a línea |
 | `--llama "PASO[+CADA],script,args"` | opción, PC y Vita, se puede repetir | Llama a un script o función del motor como `obj_stats_10`. `nombre=valor` pone antes una variable, `$nombre` la pasa como argumento, `%XX` para letras no ASCII |
+| `--mide 1` | opción, PC y Vita | En cada `[lento]` añade `[dibujo]`: qué códigos de dibujo tardan, superficies creadas y envío a la gráfica |
 | `--precarga 0` | opción | No prepara el código al arrancar (para medir la diferencia) |
 | `tools/busca.py` | PC | Qué códigos leen o escriben una variable |
 | `RM_DXT=1` | entorno, PC | Usa las mismas páginas de 8 bits que la Vita |
@@ -25,6 +26,7 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 - `enemy_id > 0` con una instancia daba falso: nadie atacaba. Una instancia se compara por su número.
 - **Los rivales de la ciudad no atacaban, solo en la Vita**: una instancia salía distinta de sí misma. `Val` guarda 8 bytes y en la Vita un puntero ocupa 4; al crear la referencia los otros 4 quedaban con basura y `comparar` mira los 8. Ahora los constructores los ponen a cero (`vm.h`). El PC no lo enseña. Afecta a cualquier motor que comparta este `vm.h`.
 - **Tirón de 92 ms al empezar una pelea y de 196 ms al entrar en la ciudad** (`[CPU-bound]`): cada código se preparaba la primera vez que se usaba. Ahora se preparan los 1079 al arrancar (2,6 s y 16 MiB); quedan 0 y 78 ms. `[lento]` dice cuánto fue «preparar codigo».
+- **Tirón de hasta 161 ms al entrar en un lugar** (`[CPU-bound]` en el dibujo): crear una superficie nueva cuesta unos 6 ms en la Vita y `object95` creaba de 5 a 11. Atajo `atajoForma` (`dib.cpp`). En otros juegos, mirar `[dibujo] N superficies nuevas`.
 - Un sprite de un solo cuadro también dispara «fin de animación»: los destellos no se borraban.
 - **Palanca real**: nunca marca cero. El juego toma cualquier valor distinto de 0 como dirección y pide `gamepad_set_axis_deadzone(0.2)`, que el motor ignoraba: «abajo» quedaba pulsado y el menú no respondía. Vita3K no lo enseña.
 - **Letras y dibujos con columnas comidas en la Vita**: posiciones acabadas en .5 sobre un atlas de 4096. Las piezas sin escalar se ajustan al píxel (`cuadra` en `gfx.cpp`). En PC sale idéntico.

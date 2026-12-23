@@ -13,7 +13,7 @@ GLX(X)
 #undef X
 #define glCreateShader p_glCreateShader
 #endif
-bool gSinVbo=false,gSinUni=false,gSinSimple=false,gMideGl=false; double gTGl=0;
+double gTSup=0; int gNSup=0; bool gSinVbo=false,gSinUni=false,gSinSimple=false,gMideGl=false; double gTGl=0;
 namespace gfx {
 bool espia=false;
 Estado E; int gDib=0,gVert=0; float M[3][16]; static Estado pu; static bool puOk=false;
@@ -135,7 +135,7 @@ static void enlazaFbo(Sup* s){ if(!s){ glBindFramebuffer(GL_FRAMEBUFFER,0); glVi
 #endif
 static void destinoReal(){ auto i=sup.find(act); enlazaFbo(act<0||i==sup.end()?nullptr:&i->second); }
 static void aCero(){ glDisable(GL_SCISSOR_TEST); glColorMask(1,1,1,1); glClearColor(0,0,0,0); glClear(GL_COLOR_BUFFER_BIT); puOk=false; }
-int supCrear(int w,int h,int id){ static int sig=1; if(w<1||h<1||w>4096||h>4096) lanzar("tamano de superficie no valido: "+std::to_string(w)+"x"+std::to_string(h)); vaciar(); if(id<0) id=sig++; Sup s; s.t.w=w; s.t.h=h; s.t.id=hazTex(w,h,nullptr); sup[id]=s; if(getenv("RM_SUPT")) plat::registro("[sup] crea %d %dx%d vivas %d\n",id,w,h,(int)sup.size()); enlazaFbo(&sup[id]); aCero(); destinoReal(); return id; }
+int supCrear(int w,int h,int id){ static int sig=1; if(w<1||h<1||w>4096||h>4096) lanzar("tamano de superficie no valido: "+std::to_string(w)+"x"+std::to_string(h)); vaciar(); double t0=gMideGl?plat::segundos():0; if(id<0) id=sig++; Sup s; s.t.w=w; s.t.h=h; s.t.id=hazTex(w,h,nullptr); sup[id]=s; if(getenv("RM_SUPT")) plat::registro("[sup] crea %d %dx%d vivas %d\n",id,w,h,(int)sup.size()); enlazaFbo(&sup[id]); aCero(); destinoReal(); if(gMideGl){ gTSup+=plat::segundos()-t0; gNSup++; } return id; }
 bool supHay(int s){ return sup.count(s)!=0; }
 void supLibre(int s){ auto i=sup.find(s); if(i==sup.end()) return; vaciar(); for(auto& f:fbo) if(f.tex==i->second.t.id) f.tex=0; glDeleteTextures(1,&i->second.t.id); sup.erase(i); if(act==s){ act=-1; destinoReal(); } }
 void supMedir(int s,int w,int h){ auto i=sup.find(s); if(i!=sup.end()&&i->second.t.w==w&&i->second.t.h==h) return; int a=act; supLibre(s); supCrear(w,h,s); act=a; destinoReal(); }

@@ -74,11 +74,11 @@ static bool fuentes(const Val& yo,Val*,int,int,Val& r){ YO Obj* g=G(); if(!g) re
                 else return NOV; } }
         pon(e,i_value,Val(val)); pon(e,i_raw,Val(raw)); pon(e,i_raw_analogue,Val(rana)); pon(e,i_analogue,Val(ana)); pon(e,i_min_threshold,Val(mi)); pon(e,i_max_threshold,Val(ma)); }
     return true; }
-bool atajoMuros(const Val& yo,Val* a,int n,int dir,Val& r); // dib.cpp
+bool atajoMuros(const Val& yo,Val* a,int n,int dir,Val& r); bool atajoForma(const Val& yo,Val* a,int n,int dir,Val& r); // dib.cpp
 void ponAtajos(){ R.ataj.assign(R.D.cod.size(),nullptr); if(getenv("RM_SIN_ATAJOS")) return; int h=0; static const struct{ const char* n; Atajo f; } T[]={
     {"gml_Script_anon___input_class_gamepad_gml_GlobalScript___input_class_gamepad_3569_",held},{"gml_Script_anon___input_class_gamepad_gml_GlobalScript___input_class_gamepad_3858_",pressed},{"gml_Script_anon___input_class_gamepad_gml_GlobalScript___input_class_gamepad_4456_",valor},
     {"gml_Script_anon___input_class_gamepad_mapping_gml_GlobalScript___input_class_gamepad_mapping_1360_",mapTick},{"gml_Script_anon___input_class_verb_state_gml_GlobalScript___input_class_verb_state_1704_",limpia},{"gml_Script_anon___input_class_verb_state_gml_GlobalScript___input_class_verb_state_2316_",accion},
-    {"gml_Script_input_gamepad_is_connected",conectado},{"gml_Script_input_gamepad_check",padCheck},{"gml_Script_input_gamepad_value",padValue},{"gml_Script___input_global",todo},{"gml_Script_input_check",check},{"gml_Script_input_check_pressed",checkP},{"gml_Script_input_check_released",checkR},{"gml_Script___input_player_tick_sources",fuentes},{"gml_Script_tplace_meeting_walls_precise",atajoMuros}};
+    {"gml_Script_input_gamepad_is_connected",conectado},{"gml_Script_input_gamepad_check",padCheck},{"gml_Script_input_gamepad_value",padValue},{"gml_Script___input_global",todo},{"gml_Script_input_check",check},{"gml_Script_input_check_pressed",checkP},{"gml_Script_input_check_released",checkR},{"gml_Script___input_player_tick_sources",fuentes},{"gml_Script_tplace_meeting_walls_precise",atajoMuros},{"gml_Object_object95_Draw_76",atajoForma}};
     for(auto& t:T){ size_t l=strlen(t.n); bool pre=t.n[l-1]=='_'; for(size_t i=0;i<R.D.cod.size();i++){ const std::string& c=R.D.cod[i].n; if(pre?c.compare(0,l,t.n)==0:c==t.n){ R.ataj[i]=t.f; h++; break; } } }
     plat::registro("[atajos] %d de %d\n",h,(int)(sizeof T/sizeof*T)); }
 

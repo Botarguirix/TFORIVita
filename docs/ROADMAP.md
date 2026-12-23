@@ -7,7 +7,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
 | Jugar la historia de los días avanzados (jugados: prólogo y día 2; los demás solo recorridos) | Jugar un rato en la consola y decir si se ve y se maneja bien | Rivales que se quedan en guardia si Ringo golpea al aire (¿igual en el original?) |
-| Bajar los tirones: 50-60 ms al guardar, 80-140 ms al entrar en un lugar de la ciudad y uno de ~35 ms poco después | Escuchar el sonido | |
+| Bajar los tirones: 50-60 ms al guardar, 50-68 ms al entrar en un lugar de la ciudad (antes hasta 161) | Escuchar el sonido | |
 | Quitar los restos de Rusted Moss (logros y menú MODS en `extra.cpp`, `atajos.cpp`); fuente propia del menú | Subir relojes, si hiciera falta | |
 
 ## Hitos
@@ -28,9 +28,14 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
-| 23-12-2026 | `ed932119f81a30ebd60ba0a6b14c3d0844b36fe8e1295a4e5825f9c7b9ccabdc` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
+| 23-12-2026 | `ffed7e3d3f23ad89fa29851008491896d6fdff286cf99b66c727a9806db8a3b5` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
+
+## Atajos nativos
+| Qué | Ganancia medida en la Vita (23 lugares) | Cómo se desactiva |
+|---|---|---|
+| Zonas sólidas inclinadas (`object95`) calculadas en el procesador, sin superficies. Formas idénticas a las de la gráfica en PC (155 de 155) | Entrar: media 87 → 55 ms, máximo 161 → 68; fotogramas de más de 25 ms tras entrar: 14 → 0 | `RM_SIN_ATAJOS=1` (PC) |
 
 ## Recortes hechos (desactivables)
 | Recorte | Por qué | Cómo se desactiva |
