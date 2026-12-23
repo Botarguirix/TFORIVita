@@ -77,14 +77,25 @@ static Pre* compila(int cod){ auto& D=R.D; const CodigoD& C=D.cod[cod]; const ui
         if(i.op==O_B&&sal.back().second>p){ bool usado=false; for(size_t j=0;j+1<sal.size();j++) if(sal[j].second>=p&&sal[j].second<sal.back().second){ usado=true; break; } if(!usado&&!gancho) p=sal.back().second; } if(i.op==O_HOOK) gancho=true; if((i.op==O_RET||i.op==O_SAL)&&p>tope) fin=p; }
     en[fin]=(int)X->v.size(); X->pos.push_back(fin); Ins f{O_SAL,0,0,0,0,0,0,0}; X->v.push_back(f); for(auto& s:sal){ auto e=en.find(s.second); X->v[s.first].b=e!=en.end()?e->second:(int)X->v.size()-1; } bool h=false; for(auto& i:X->v) h|=i.op==O_HOOK; if(!h){ if(cod!=gRama&&cod!=gRama2){ X->pos.clear(); X->pos.shrink_to_fit(); } } X->nloc=(int)X->locN.size(); X->v.shrink_to_fit(); return X; }
 // Preparar un codigo la primera vez que se usa da tirones en la Vita (90 ms al empezar una pelea): se hace todo al arrancar.
-double gPrepT=0; static Pre* preparaCod(int cod){ double t=plat::segundos(); Pre* X=compila(cod); gPrepT+=plat::segundos()-t; return X; }
+double gPrepT=0;
+// --mide 1: en un fotograma lento, que funciones del motor se llevaron la logica
+extern bool gMideGl; static std::map<int,double> gTFun; void reiniciaFun(){ gTFun.clear(); }
+void informeFun(){ std::vector<std::pair<double,int>> v; for(auto& z:gTFun) v.push_back({z.second,z.first}); std::sort(v.rbegin(),v.rend()); for(size_t i=0;i<v.size()&&i<6&&v[i].first>.001;i++) registro("[logica]   %.1f ms %s\n",v[i].first*1000,R.D.fun[v[i].second].c_str()); }
+static Pre* preparaCod(int cod){ double t=plat::segundos(); Pre* X=compila(cod); gPrepT+=plat::segundos()-t; return X; }
 void preparaTodo(){ double t=plat::segundos(); size_t n=0,b=0,mal=0; pre.resize(R.D.cod.size()); for(size_t i=0;i<pre.size();i++) if(!pre[i]){ try{ pre[i]=preparaCod((int)i); }catch(Excep&){ mal++; continue; } n++; b+=sizeof(Pre)+pre[i]->v.capacity()*sizeof(Ins)+pre[i]->k.capacity()*sizeof(Val); } registro("[vm] %d codigos preparados en %.2f s, %.1f MiB, %d se dejan para cuando se usen\n",(int)n,plat::segundos()-t,b/1048576.,(int)mal); }
 static inline void mete(Val&& v,int z){ Val& d=P[sp]; Z[sp++]=(uint8_t)z; d.t=v.t; d.i=v.i; v.t=T_IND; } static inline void meteC(const Val& v,int z){ Val& d=P[sp]; Z[sp++]=(uint8_t)z; d.t=v.t; d.i=v.i; if(v.t>=T_STR) v.b->rc++; } static inline void meteR(double x,int z){ Val& d=P[sp]; Z[sp++]=(uint8_t)z; d.t=T_REAL; d.d=x; } static inline void meteE(int64_t x,int z){ Val& d=P[sp]; Z[sp++]=(uint8_t)z; d.t=T_INT; d.i=x; } static inline void meteB(bool x){ Val& d=P[sp]; Z[sp++]=4; d.t=T_BOOL; d.i=x; }
 static inline void tira(){ Val& d=P[--sp]; if(d.t>=T_STR){ Val z(std::move(d)); } else d.t=T_IND; } static void limpiaA(int b){ while(sp>b) tira(); }
 #ifdef PERFIL
+#ifdef __vita__
+#include <psp2/kernel/processmgr.h>
+static inline uint64_t __rdtsc(){ return sceKernelGetProcessTimeWide(); }   // microsegundos
+static const double TIC_US=1;
+#else
 #include <x86intrin.h>
+static const double TIC_US=1e3/3e9*1e3;   // supone 3 GHz
+#endif
 static std::vector<int64_t> pfB,pfBn,pfC,pfCi,pfCn; static int64_t pfHijo=0; struct PfB{ int f; uint64_t t; int64_t h; PfB(int x):f(x),t(__rdtsc()),h(pfHijo){ pfHijo=0; } ~PfB(){ int64_t d=(int64_t)(__rdtsc()-t); pfB[f]+=d-pfHijo; pfBn[f]++; pfHijo=h+d; } }; struct PfC{ int f; uint64_t t; int64_t h; int64_t& n; PfC(int x,int64_t& c):f(x),t(__rdtsc()),h(pfHijo),n(c){ pfHijo=0; } ~PfC(){ int64_t d=(int64_t)(__rdtsc()-t); pfC[f]+=d-pfHijo; pfCn[f]++; pfCi[f]+=n; pfHijo=h+d; } };
-void perfil(bool pon){ static int64_t p0=0; if(!pon){ pfB.assign(R.D.fun.size(),0); pfBn=pfB; pfC.assign(R.D.cod.size(),0); pfCi=pfC; pfCn=pfC; p0=R.pasos; return; } double k=1e3/3e9*1e3/std::max<int64_t>(1,R.pasos-p0),tb=0,tc=0; std::vector<std::pair<int64_t,int>> a,b; for(size_t i=0;i<pfB.size();i++){ a.push_back({pfB[i],(int)i}); tb+=pfB[i]; } for(size_t i=0;i<pfC.size();i++){ b.push_back({pfC[i],(int)i}); tc+=pfC[i]; } std::sort(a.rbegin(),a.rend()); std::sort(b.rbegin(),b.rend()); registro("[perfil] nativas %.0f us, codigo %.0f us por paso (a 3 GHz)\n",tb*k,tc*k); double n=std::max<int64_t>(1,R.pasos-p0); for(int i=0;i<45;i++) registro("  %7.1f us %7.1f/paso %-40s | %7.1f us %6.1f/paso %7.0f ins %s\n",a[i].first*k,pfBn[a[i].second]/n,R.D.fun[a[i].second].c_str(),b[i].first*k,pfCn[b[i].second]/n,pfCi[b[i].second]/n,R.D.cod[b[i].second].n.c_str()); }
+void perfil(bool pon){ static int64_t p0=0; if(!pon){ pfB.assign(R.D.fun.size(),0); pfBn=pfB; pfC.assign(R.D.cod.size(),0); pfCi=pfC; pfCn=pfC; p0=R.pasos; return; } double k=TIC_US/std::max<int64_t>(1,R.pasos-p0),tb=0,tc=0; std::vector<std::pair<int64_t,int>> a,b; for(size_t i=0;i<pfB.size();i++){ a.push_back({pfB[i],(int)i}); tb+=pfB[i]; } for(size_t i=0;i<pfC.size();i++){ b.push_back({pfC[i],(int)i}); tc+=pfC[i]; } std::sort(a.rbegin(),a.rend()); std::sort(b.rbegin(),b.rend()); registro("[perfil] nativas %.0f us, codigo %.0f us por paso (a 3 GHz)\n",tb*k,tc*k); double n=std::max<int64_t>(1,R.pasos-p0); for(int i=0;i<45;i++) registro("  %7.1f us %7.1f/paso %-40s | %7.1f us %6.1f/paso %7.0f ins %s\n",a[i].first*k,pfBn[a[i].second]/n,R.D.fun[a[i].second].c_str(),b[i].first*k,pfCn[b[i].second]/n,pfCi[b[i].second]/n,R.D.cod[b[i].second].n.c_str()); }
 #endif
 struct Marco{ int base; Marco():base(sp){} ~Marco(){ limpiaA(base); } };
 __attribute__((noinline)) static void sinLocal(int n){ lanzar("local '"+R.nombre[n]+"' sin definir"); }
@@ -139,7 +150,7 @@ Val Runner::corre(int cod,const Val& yo_,const Val& otro_,Val* ar,int na,int dir
 #ifdef PERFIL
             PfB pf(i.a);
 #endif
-            r=bif[i.a](c,a,n); } while(n-->0) tira(); mete(std::move(r),16); break; }
+            if(__builtin_expect(gMideGl,0)){ double t0=plat::segundos(); r=bif[i.a](c,a,n); gTFun[i.a]+=plat::segundos()-t0; } else r=bif[i.a](c,a,n); } while(n-->0) tira(); mete(std::move(r),16); break; }
         case O_SCR: { int n=i.b,b=sp-n; Val r=corre(i.a,c.yo,c.otro,P+sp-1,n,-1); sp=b; mete(std::move(r),16); break; }
         case O_FALTA: { for(int n=i.b;n-->0;) tira(); if(!falta[D.fun[i.a]]++) registro("[falta] %s (en %s)\n",D.fun[i.a].c_str(),D.cod[cod].n.c_str()); mete(Val(),16); break; }
         case O_HOOK: { Val a=saca(),b=saca(); gan.push_back({(uint32_t)(int)a.num(),(uint32_t)(int)b.num(),(size_t)sp,con.size()}); mete(Val(),16); break; } case O_UNHOOK: for(int n=i.b;n-->0;) tira(); if(!gan.empty()) gan.pop_back(); mete(Val(),16); break; case O_THIS: meteC(c.yo,16); break;

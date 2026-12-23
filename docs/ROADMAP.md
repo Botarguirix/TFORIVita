@@ -7,7 +7,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
 | Jugar la historia de los días avanzados (jugados: prólogo y día 2; los demás solo recorridos) | Jugar un rato en la consola y decir si se ve y se maneja bien | Rivales que se quedan en guardia si Ringo golpea al aire (¿igual en el original?) |
-| Bajar los tirones: 50-60 ms al guardar, 50-68 ms al entrar en un lugar de la ciudad (antes hasta 161) | Escuchar el sonido | |
+| Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 50-68 ms al entrar en un lugar de la ciudad (antes hasta 161) | Escuchar el sonido | |
 | Quitar los restos de Rusted Moss (logros y menú MODS en `extra.cpp`, `atajos.cpp`); fuente propia del menú | Subir relojes, si hiciera falta | |
 
 ## Hitos
@@ -28,7 +28,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
-| 23-12-2026 | `ffed7e3d3f23ad89fa29851008491896d6fdff286cf99b66c727a9806db8a3b5` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
+| 23-12-2026 | `858ba54fc3962ec97dcde25956e7c2cfb190574cb4a543f6c65ed8eefeb9c868` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

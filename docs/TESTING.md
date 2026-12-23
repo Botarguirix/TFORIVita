@@ -7,7 +7,7 @@
 | `RM_RAMAS="código paso"` + `tools/ramas.py` | entorno, PC | Cada decisión que toma un código en un paso |
 | `--rama "código paso[,código paso]"` | opción, PC y Vita | Lo mismo desde `prueba.txt`, y además qué se compara. Sirve para comparar la Vita con el PC línea a línea |
 | `--llama "PASO[+CADA],script,args"` | opción, PC y Vita, se puede repetir | Llama a un script o función del motor como `obj_stats_10`. `nombre=valor` pone antes una variable, `$nombre` la pasa como argumento, `%XX` para letras no ASCII |
-| `--mide 1` | opción, PC y Vita | En cada `[lento]` añade `[dibujo]`: qué códigos de dibujo tardan, superficies creadas y envío a la gráfica |
+| `--mide 1` | opción, PC y Vita | En cada `[lento]` añade `[dibujo]`: qué códigos de dibujo tardan, superficies creadas y envío a la gráfica; y `[logica]`, qué funciones del motor tardan |
 | `--precarga 0` | opción | No prepara el código al arrancar (para medir la diferencia) |
 | `tools/busca.py` | PC | Qué códigos leen o escriben una variable |
 | `RM_DXT=1` | entorno, PC | Usa las mismas páginas de 8 bits que la Vita |
@@ -33,6 +33,9 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 - **Una fila perdida en toda la pantalla**: `glViewport` de vitaGL hace `height >> 1` y con una superficie de 135 filas dibuja 134. Vista par y se compensa en la matriz (`enlazaFbo` y `prepara` en `gfx.cpp`). Vale para cualquier juego con superficies de lado impar.
 - **Tirón de 45 ms cada 5 s**: era el propio registro escribiendo en la tarjeta. Ahora escribe otro hilo.
 - **Tirón de 190 ms al guardar**: el juego reescribe archivos de 240 KB. Ahora quedan en memoria y los escribe otro hilo; baja a 50-60 ms.
+- **Guardar, de ~90 a ~50 ms** (medido en la Vita guardando en la ranura usada): leer líneas con dos `memchr` en vez de mirar letra a letra (36 → 4 ms) y convertir las tablas a hexadecimal de golpe (27 → 17 ms). La partida sale idéntica byte a byte.
+- **Con las dos ranuras usadas** el archivo ronda 960 KB, pasaba del límite en memoria (512 KB) y la primera lectura tardaba 280 ms. Límite subido a 2 MB por archivo.
+- Para forzar un guardado: `--llama "1201,save_g_auto@obj_DB_39,1"` (el último número es la ranura). **Escribe en la partida**: copiar antes `partidas/` y reponerla después subiendo con un nombre nuevo y moviendo (vita-agent da por hecha una subida ya repetida).
 - **Cierre en la Vita al visitar muchos lugares** (`[VMEM-bound]` no: límite de vitaGL). Había un framebuffer real por tamaño de superficie y la ciudad pide 112 tamaños; al usar el n.º 48 caía en `glClear`. Ahora hay un grupo fijo de 8 que se reutilizan (`marco` en `gfx.cpp`). El PC no lo enseña. Los 33 lugares pasan seguidos en la consola del proyecto.
 - **Escena parada para siempre tras el parque**: el juego compara `path_position == 1` y el motor se pasaba de 1. Ahora acaba justo en 1.
 - Faltaban `path_positionprevious`, `view_xview`/`view_yview` y la fecha (`current_day`, `current_month`…): sin ella el guardado automático fallaba.
