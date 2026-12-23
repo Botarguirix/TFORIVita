@@ -8,7 +8,8 @@ El repositorio contiene solo el motor y las herramientas: ni datos, ni código, 
 
 ## Estado: en pruebas
 - En una Vita real (PCH-1001, firmware 3.65) se ha visto: el prólogo entero hasta el día 2, guardar (automático y a mano), cerrar y continuar la partida, y los 33 lugares de la ciudad, a unos 60 fps. Las pruebas se hacen con mandos automáticos.
-- Sin probar: capítulos avanzados y peleas en la ciudad.
+- También en la Vita, a 60 fps: una pelea en la ciudad contra 2 rivales, la ciudad en el día 102 y la batalla del instituto (hasta 4 rivales a la vez, con la entrada forzada).
+- Sin probar: jugar la historia de los capítulos avanzados.
 
 Detalle en [docs/ROADMAP.md](docs/ROADMAP.md) y [docs/TESTING.md](docs/TESTING.md).
 
