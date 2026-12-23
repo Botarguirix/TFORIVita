@@ -6,8 +6,8 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Jugar capítulos avanzados (solo se ha jugado el prólogo y el día 2) | Jugar un rato en la consola y decir si se ve y se maneja bien | Rendimiento en peleas de ciudad con más de 2 rivales |
-| Bajar los tirones: 50-60 ms al guardar, ~80 ms al entrar en un lugar de la ciudad (antes 100-196) y uno de ~35 ms poco después | Escuchar el sonido | |
+| Jugar la historia de los días avanzados (jugados: prólogo y día 2; los demás solo recorridos) | Jugar un rato en la consola y decir si se ve y se maneja bien | Rivales que se quedan en guardia si Ringo golpea al aire (¿igual en el original?) |
+| Bajar los tirones: 50-60 ms al guardar, 80-140 ms al entrar en un lugar de la ciudad y uno de ~35 ms poco después | Escuchar el sonido | |
 | Quitar los restos de Rusted Moss (logros y menú MODS en `extra.cpp`, `atajos.cpp`); fuente propia del menú | Subir relojes, si hiciera falta | |
 
 ## Hitos
@@ -20,14 +20,15 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2c | Guardar (automático y a mano), cerrar el juego y continuar, todo en la Vita; también cerrándolo a mitad de una escritura | ✅ |
 | H2d | Prólogo entero hasta el día 2 y guardado automático, a 60 fps (mandos automáticos) | ✅ |
 | H2e | Pelea en la ciudad contra 2 rivales: atacan, reciben y caen; 60 fps sin fotogramas de más de 25 ms (mandos automáticos) | ✅ |
+| H2f | Ciudad en el día 102 (33 lugares, 59,7-60 fps, sin fallos) y batalla del instituto con un compañero, hasta 4 rivales a la vez, a 60 fps; entrada forzada con `--llama` | ✅ |
 | H3 | Partida completa jugable | ⬜ |
-| H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y una pelea de ciudad contra 2 a 60; faltan peleas con más rivales | en parte ✅ |
+| H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y una pelea de ciudad contra 2 a 60; la batalla del instituto, también a 60 | en parte ✅ |
 | H5 | Publicación (VPK público solo con el motor) | ⬜ |
 
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
-| 23-12-2026 | `063b1910522343da189437e75ddb0cfd39495a652100add04252fdd2ac071a84` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
+| 23-12-2026 | `ed932119f81a30ebd60ba0a6b14c3d0844b36fe8e1295a4e5825f9c7b9ccabdc` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

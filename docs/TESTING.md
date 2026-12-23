@@ -6,11 +6,20 @@
 | `--mira obj#k.variable` | opción | Anota los cambios de una variable de la instancia k |
 | `RM_RAMAS="código paso"` + `tools/ramas.py` | entorno, PC | Cada decisión que toma un código en un paso |
 | `--rama "código paso[,código paso]"` | opción, PC y Vita | Lo mismo desde `prueba.txt`, y además qué se compara. Sirve para comparar la Vita con el PC línea a línea |
+| `--llama "PASO[+CADA],script,args"` | opción, PC y Vita, se puede repetir | Llama a un script o función del motor como `obj_stats_10`. `nombre=valor` pone antes una variable, `$nombre` la pasa como argumento, `%XX` para letras no ASCII |
 | `--precarga 0` | opción | No prepara el código al arrancar (para medir la diferencia) |
 | `tools/busca.py` | PC | Qué códigos leen o escriben una variable |
 | `RM_DXT=1` | entorno, PC | Usa las mismas páginas de 8 bits que la Vita |
 | `RM_PCM=archivo` | entorno, PC | Guarda el sonido mezclado |
 | `tools/v3k.sh SEGUNDOS` | PC | Vita3K aislado en `work/vita3k`. Mirar `work/vita3k.png`: las capturas internas salen negras en el emulador |
+
+## Avanzar días y provocar batallas
+Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD:5,500=ABA:4,700=CUAD:5,1000=CRUZ:3*12/25"`.
+- **Otro día u hora**: `--llama "900,time_hour_plus,HORAS"` y después `--lugares 1400,240`. `work/dias.sh HORAS...` lanza varios a la vez.
+- **Batalla del instituto** (23 rivales, hasta 4 a la vez): `--llama "900,dialog_line_check_b,action_string=xxx%D0%91:4" --lugares 1400,900000,26` (26 = lugar 58).
+- **Con un compañero**: además `--llama "885,ds_list_add,$nakama_list,52"`. Usar el 52 (el del juego): con números inventados salen errores que no son del motor.
+- En cada sala solo salen hasta 4 rivales; los demás están en otras salas.
+- Las capturas cada N pasos pueden salir iguales si N es múltiplo del ritmo del golpe; no es un atasco.
 
 ## Fallos resueltos (para no repetirlos)
 - `enemy_id > 0` con una instancia daba falso: nadie atacaba. Una instancia se compara por su número.
