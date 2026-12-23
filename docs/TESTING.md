@@ -5,6 +5,8 @@
 | `tools/prueba.sh NOMBRE PASOS CADA [opciones]` | PC | Prueba con capturas; `--mando` es el guion de botones |
 | `--mira obj#k.variable` | opción | Anota los cambios de una variable de la instancia k |
 | `RM_RAMAS="código paso"` + `tools/ramas.py` | entorno, PC | Cada decisión que toma un código en un paso |
+| `--rama "código paso[,código paso]"` | opción, PC y Vita | Lo mismo desde `prueba.txt`, y además qué se compara. Sirve para comparar la Vita con el PC línea a línea |
+| `--precarga 0` | opción | No prepara el código al arrancar (para medir la diferencia) |
 | `tools/busca.py` | PC | Qué códigos leen o escriben una variable |
 | `RM_DXT=1` | entorno, PC | Usa las mismas páginas de 8 bits que la Vita |
 | `RM_PCM=archivo` | entorno, PC | Guarda el sonido mezclado |
@@ -12,6 +14,8 @@
 
 ## Fallos resueltos (para no repetirlos)
 - `enemy_id > 0` con una instancia daba falso: nadie atacaba. Una instancia se compara por su número.
+- **Los rivales de la ciudad no atacaban, solo en la Vita**: una instancia salía distinta de sí misma. `Val` guarda 8 bytes y en la Vita un puntero ocupa 4; al crear la referencia los otros 4 quedaban con basura y `comparar` mira los 8. Ahora los constructores los ponen a cero (`vm.h`). El PC no lo enseña. Afecta a cualquier motor que comparta este `vm.h`.
+- **Tirón de 92 ms al empezar una pelea y de 196 ms al entrar en la ciudad** (`[CPU-bound]`): cada código se preparaba la primera vez que se usaba. Ahora se preparan los 1079 al arrancar (2,6 s y 16 MiB); quedan 0 y 78 ms. `[lento]` dice cuánto fue «preparar codigo».
 - Un sprite de un solo cuadro también dispara «fin de animación»: los destellos no se borraban.
 - **Palanca real**: nunca marca cero. El juego toma cualquier valor distinto de 0 como dirección y pide `gamepad_set_axis_deadzone(0.2)`, que el motor ignoraba: «abajo» quedaba pulsado y el menú no respondía. Vita3K no lo enseña.
 - **Letras y dibujos con columnas comidas en la Vita**: posiciones acabadas en .5 sobre un atlas de 4096. Las piezas sin escalar se ajustan al píxel (`cuadra` en `gfx.cpp`). En PC sale idéntico.
