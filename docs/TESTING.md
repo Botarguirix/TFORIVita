@@ -1,0 +1,34 @@
+# Pruebas de The friends of Ringo Ishikawa
+
+| Herramienta | Cómo se activa | Para qué |
+|---|---|---|
+| `tools/prueba.sh NOMBRE PASOS CADA [opciones]` | PC | Prueba con capturas; `--mando` es el guion de botones |
+| `--mira obj#k.variable` | opción | Anota los cambios de una variable de la instancia k |
+| `RM_RAMAS="código paso"` + `tools/ramas.py` | entorno, PC | Cada decisión que toma un código en un paso |
+| `tools/busca.py` | PC | Qué códigos leen o escriben una variable |
+| `RM_DXT=1` | entorno, PC | Usa las mismas páginas de 8 bits que la Vita |
+| `RM_PCM=archivo` | entorno, PC | Guarda el sonido mezclado |
+| `tools/v3k.sh SEGUNDOS` | PC | Vita3K aislado en `work/vita3k`. Mirar `work/vita3k.png`: las capturas internas salen negras en el emulador |
+
+## Fallos resueltos (para no repetirlos)
+- `enemy_id > 0` con una instancia daba falso: nadie atacaba. Una instancia se compara por su número.
+- Un sprite de un solo cuadro también dispara «fin de animación»: los destellos no se borraban.
+- **Palanca real**: nunca marca cero. El juego toma cualquier valor distinto de 0 como dirección y pide `gamepad_set_axis_deadzone(0.2)`, que el motor ignoraba: «abajo» quedaba pulsado y el menú no respondía. Vita3K no lo enseña.
+- **Letras y dibujos con columnas comidas en la Vita**: posiciones acabadas en .5 sobre un atlas de 4096. Las piezas sin escalar se ajustan al píxel (`cuadra` en `gfx.cpp`). En PC sale idéntico.
+- **Una fila perdida en toda la pantalla**: `glViewport` de vitaGL hace `height >> 1` y con una superficie de 135 filas dibuja 134. Vista par y se compensa en la matriz (`enlazaFbo` y `prepara` en `gfx.cpp`). Vale para cualquier juego con superficies de lado impar.
+- **Tirón de 45 ms cada 5 s**: era el propio registro escribiendo en la tarjeta. Ahora escribe otro hilo.
+- **Tirón de 190 ms al guardar**: el juego reescribe archivos de 240 KB. Ahora quedan en memoria y los escribe otro hilo; baja a 50-60 ms.
+- **Cierre en la Vita al visitar muchos lugares** (`[VMEM-bound]` no: límite de vitaGL). Había un framebuffer real por tamaño de superficie y la ciudad pide 112 tamaños; al usar el n.º 48 caía en `glClear`. Ahora hay un grupo fijo de 8 que se reutilizan (`marco` en `gfx.cpp`). El PC no lo enseña. Los 33 lugares pasan seguidos en la consola del proyecto.
+- **Escena parada para siempre tras el parque**: el juego compara `path_position == 1` y el motor se pasaba de 1. Ahora acaba justo en 1.
+- Faltaban `path_positionprevious`, `view_xview`/`view_yview` y la fecha (`current_day`, `current_month`…): sin ella el guardado automático fallaba.
+- Volcados `psp2core-*.psp2dmp`: `python -I tools/volcado.py VOLCADO build/vita/musgo` dice en qué función cayó.
+- Descomprimir una página de 4096×4096 entera agotaba la memoria: ahora se hace por tiras.
+
+## Ciclo en la Vita
+1. Permiso del usuario y turno: `../_VitaComun/guias/TURNOS_DE_VITAS.md`.
+2. `tools/va.sh system snapshot` → IP y `foreground`.
+3. `tools/deploy.sh` → sube con nombre único, instala, lanza.
+4. Cerrar la app y bajar el log (nunca leerlo con el juego abierto).
+5. `ux0:data/tfori/prueba.txt` lleva las opciones, una por línea (`--mando`, `--recorrido 400,90`…). Al acabar, moverlo a `pruebas/` para que el juego arranque normal.
+6. En el registro: `[fps]`, `[tiempo]`, `[mem]` y `[lento]` (cada fotograma de más de 25 ms, con lo que gastó en lógica, dibujo y espera).
+7. Ciudad: `--lugares PASO,N[,DESDE]` visita los lugares con una partida empezada (`[lugar]`, `[fallo]`). `tools/va.sh fs upload` necesita `--overwrite` si el archivo ya existe.

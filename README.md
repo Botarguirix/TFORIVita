@@ -1,2 +1,27 @@
 # TFORIVita
-Port del juego The Friends of Ringo Isikawa para psvita (se hizo antes de saber que hace años habia uno ya hecho)
+
+Port del juego The Friends of Ringo Ishikawa para PS Vita (se hizo antes de saber que hace años había uno ya hecho).
+
+Es un motor propio que ejecuta el `data.win` **original** de la versión de Steam (App 846110). Hace falta tu propia copia legal. No es oficial ni está afiliado con los autores del juego.
+
+El repositorio contiene solo el motor y las herramientas: ni datos, ni código, ni arte, ni música del juego.
+
+## Estado: en pruebas
+- En una Vita real (PCH-1001, firmware 3.65) se ha visto: el menú, la pelea del tren, el andén, continuar una partida guardada y los 33 lugares de la ciudad, a unos 60 fps.
+- En PC se juega el prólogo entero hasta el día 2.
+- Sin probar: capítulos avanzados, peleas en la ciudad y guardar y volver a cargar jugando en la propia Vita.
+
+Detalle en [docs/ROADMAP.md](docs/ROADMAP.md) y [docs/TESTING.md](docs/TESTING.md).
+
+## Copiar los archivos (tal cual, sin convertir)
+De `Steam/steamapps/common/The friends of Ringo Ishikawa/` a `ux0:data/tfori/`: `data.win` y `options.ini`.
+En la Vita: HENkaku/Ensō y `ur0:data/libshacccg.suprx`. El primer arranque tarda cerca de un minuto porque prepara las imágenes una sola vez.
+
+## Compilar
+- PC (MSYS2 UCRT64, SDL2, bzip2): `cmake -S . -B build/pc -G Ninja && ninja -C build/pc`
+- Vita (VitaSDK, vitaGL): `cmake -S . -B build/vita -G Ninja -DVITA=ON && ninja -C build/vita` → `musgo.vpk`
+
+## Probar en PC
+`build/pc/musgo "<ruta>/data.win" [--sala N] [--pasos N] [--captura f.bmp]`
+
+*English: engine-only PS Vita runner that loads your own original Steam `data.win`. In testing. No game content is included.*
