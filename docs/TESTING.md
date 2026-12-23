@@ -21,6 +21,7 @@
 - **Cierre en la Vita al visitar muchos lugares** (`[VMEM-bound]` no: límite de vitaGL). Había un framebuffer real por tamaño de superficie y la ciudad pide 112 tamaños; al usar el n.º 48 caía en `glClear`. Ahora hay un grupo fijo de 8 que se reutilizan (`marco` en `gfx.cpp`). El PC no lo enseña. Los 33 lugares pasan seguidos en la consola del proyecto.
 - **Escena parada para siempre tras el parque**: el juego compara `path_position == 1` y el motor se pasaba de 1. Ahora acaba justo en 1.
 - Faltaban `path_positionprevious`, `view_xview`/`view_yview` y la fecha (`current_day`, `current_month`…): sin ella el guardado automático fallaba.
+- **La partida se escribía encima de la anterior**: un corte en ese momento la rompía. Ahora se escribe en `.tmp` y se sustituye al final; `recuperaPartidas` arregla el resto al arrancar (`[partida]` en el registro). Probado en la Vita guardando sin parar y cerrando el juego.
 - Volcados `psp2core-*.psp2dmp`: `python -I tools/volcado.py VOLCADO build/vita/musgo` dice en qué función cayó.
 - Descomprimir una página de 4096×4096 entera agotaba la memoria: ahora se hace por tiras.
 

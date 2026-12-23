@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cstdlib>
 extern bool gSalto;
-using namespace plat; void vaciaPartidas(); void presentaJuego(); void presentaQuieto(bool primera); void ponMando(const Mando&); void pasoTemporizadores();
+using namespace plat; void vaciaPartidas(); void recuperaPartidas(); void presentaJuego(); void presentaQuieto(bool primera); void ponMando(const Mando&); void pasoTemporizadores();
 // Guion de pruebas: "60=CRUZ,90=ABA:20" pulsa el boton en ese paso (y lo mantiene N pasos)
 void sonidoFuera(); void perfil(bool);
 // Vigia (solo Vita): si el juego deja de avanzar, anota en que codigo esta para poder arreglarlo
@@ -53,7 +53,7 @@ std::vector<std::string> ar;
 #ifdef PERFIL
     perfil(false);
 #endif
-    gfx::prepara(); t=segundos(); extra::antes(); ponAtajos(); R.globales(); registro("[vm] globales en %.2f s\n",segundos()-t); extra::iniciar(rec.ini!=0);
+    gfx::prepara(); t=segundos(); recuperaPartidas(); extra::antes(); ponAtajos(); R.globales(); registro("[vm] globales en %.2f s\n",segundos()-t); extra::iniciar(rec.ini!=0);
 #ifdef __vita__
     hilo(vigia,2);
 #endif

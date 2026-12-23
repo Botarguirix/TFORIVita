@@ -7,9 +7,8 @@ Es un motor propio que ejecuta el `data.win` **original** de la versión de Stea
 El repositorio contiene solo el motor y las herramientas: ni datos, ni código, ni arte, ni música del juego.
 
 ## Estado: en pruebas
-- En una Vita real (PCH-1001, firmware 3.65) se ha visto: el menú, la pelea del tren, el andén, continuar una partida guardada y los 33 lugares de la ciudad, a unos 60 fps.
-- En PC se juega el prólogo entero hasta el día 2.
-- Sin probar: capítulos avanzados, peleas en la ciudad y guardar y volver a cargar jugando en la propia Vita.
+- En una Vita real (PCH-1001, firmware 3.65) se ha visto: el prólogo entero hasta el día 2, guardar (automático y a mano), cerrar y continuar la partida, y los 33 lugares de la ciudad, a unos 60 fps. Las pruebas se hacen con mandos automáticos.
+- Sin probar: capítulos avanzados y peleas en la ciudad.
 
 Detalle en [docs/ROADMAP.md](docs/ROADMAP.md) y [docs/TESTING.md](docs/TESTING.md).
 

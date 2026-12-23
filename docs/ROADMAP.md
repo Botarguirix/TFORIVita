@@ -17,8 +17,8 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H1 | Arnés de PC: menú, partida nueva, pelea del tren, diálogo, andén, tutorial de golpes | 🖥️ |
 | H2a | El VPK arranca en Vita3K y llega al andén | 🟦 |
 | H2b | El VPK arranca en la Vita, pelea del tren, diálogo y andén (mandos automáticos) | ✅ |
-| H2c | Continuar una partida guardada en la Vita (creada en PC); guardar jugando en la propia Vita y volver a cargar sigue ⬜ | en parte ✅ |
-| H2d | Prólogo entero hasta el día 2 y guardado automático | 🖥️ |
+| H2c | Guardar (automático y a mano), cerrar el juego y continuar, todo en la Vita; también cerrándolo a mitad de una escritura | ✅ |
+| H2d | Prólogo entero hasta el día 2 y guardado automático, a 60 fps (mandos automáticos) | ✅ |
 | H3 | Partida completa jugable | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60; falta pelear en la ciudad | en parte ✅ |
 | H5 | Publicación (VPK público solo con el motor) | ⬜ |
@@ -26,7 +26,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
-| 23-12-2026 | `98e21c17b9b4fb15b98ec3c22ebce3b33db2818cd351580f5e31f5f2744786f8` | 38 MiB de montón (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
+| 23-12-2026 | `8e6d8cb091e06719f92b26e986c81fbae2856133e26045b3ccdf29aeb659cb52` | 39 MiB de montón (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

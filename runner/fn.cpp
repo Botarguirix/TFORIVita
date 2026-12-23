@@ -1,4 +1,5 @@
 // Funciones integradas de GameMaker que no dibujan.
+#include <dirent.h>
 #include "extra.h"
 #include "vm.h"
 #include "../comun/plat.h"
@@ -29,7 +30,10 @@ struct Json{ const char* p; bool viejo; void sp(){ while(*p&&strchr(" \t\r\n",*p
 // Partidas: el juego relee y reescribe archivos de 240 KB por cada dato y en la tarjeta de la Vita eso para la imagen ~190 ms.
 // El contenido queda en memoria al momento (las lecturas lo ven ya nuevo) y otro hilo lo escribe, en el mismo orden.
 struct ArchP{ std::string t; unsigned ver=0; bool sucio=false; }; static std::map<std::string,ArchP> memP; static std::vector<std::string> colaP; static plat::Cerrojo cP; static bool escribiendo=false,falloP=false; static size_t pesoP=0;
-static bool aDisco(const std::string& r,const std::string& t){ FILE* f=fopen(r.c_str(),"wb"); if(!f) return false; bool ok=fwrite(t.data(),1,t.size(),f)==t.size(); return fclose(f)==0&&ok; }
+// Nunca se escribe encima de la partida buena: va a .tmp y al final la sustituye. Si se corta la luz o cierran el juego, recuperaPartidas() arregla el resto al arrancar
+static bool aDisco(const std::string& r,const std::string& t){ const std::string q=r+".tmp"; FILE* f=fopen(q.c_str(),"wb"); if(!f) return false; bool ok=fwrite(t.data(),1,t.size(),f)==t.size(); ok=fclose(f)==0&&ok; if(!ok){ remove(q.c_str()); return false; } remove(r.c_str()); return rename(q.c_str(),r.c_str())==0; }
+void recuperaPartidas(){ std::string d=plat::partida(""); while(!d.empty()&&d.back()=='/') d.pop_back(); std::vector<std::string> l; if(DIR* c=opendir(d.c_str())){ while(dirent* f=readdir(c)){ std::string n=f->d_name; if(n.size()>4&&!n.compare(n.size()-4,4,".tmp")) l.push_back(d+"/"+n); } closedir(c); }
+    for(auto& q:l){ std::string r=q.substr(0,q.size()-4); if(FILE* f=fopen(r.c_str(),"rb")){ fclose(f); remove(q.c_str()); plat::registro("[partida] escritura cortada, se conserva la anterior: %s\n",r.c_str()); } else { bool ok=rename(q.c_str(),r.c_str())==0; plat::registro("[partida] %s: %s\n",ok?"recuperada":"no pude recuperar",r.c_str()); } } }
 static bool unaP(){ std::string r,t; unsigned v; cP.lock(); if(colaP.empty()||escribiendo){ cP.unlock(); return false; } r=colaP.front(); colaP.erase(colaP.begin()); auto& a=memP[r]; t=a.t; v=a.ver; escribiendo=true; cP.unlock(); bool ok=aDisco(r,t); if(!ok) plat::registro("[error] no pude guardar %s\n",r.c_str()); cP.lock(); escribiendo=false; falloP=!ok; auto& b=memP[r]; if(b.ver==v) b.sucio=false; cP.unlock(); return true; }
 static void hiloP(){ for(;;) if(!unaP()) plat::duerme(10); }
 void vaciaPartidas(){ for(;;){ if(unaP()) continue; cP.lock(); bool q=colaP.empty()&&!escribiendo; cP.unlock(); if(q) return; plat::duerme(2); } }
