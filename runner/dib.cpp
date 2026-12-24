@@ -76,11 +76,6 @@ static void mete(VB& b,const void* p,size_t n){ b.d.insert(b.d.end(),(const uint
 std::vector<uint8_t>* datosBuf(const Val& v); size_t* posBuf(const Val& v); int bufNuevo(std::vector<uint8_t> d);
 static void m16(const Val& v,float* m){ auto* a=v.arr(); if(!a||a->v.size()<16) lanzar("matriz no valida"); for(int i=0;i<16;i++) m[i]=(float)a->v[i].num(); } static Val vm16(const float* m){ std::vector<Val> r; for(int i=0;i<16;i++) r.push_back((double)m[i]); return hacerArr(r); }
 static CapaD* cp(const Val& v);
-// ¿Choca con los muros de la sala? Las casillas en rampa (2, 3 y 4) van por el codigo original.
-bool atajoMuros(const Val& yo,Val* a,int n,int dir,Val& r){ Inst* o=aInst(yo.obj()); if(!o||n<2||!a[0].esNum()||!a[dir].esNum()) return false; static const int L=R.id("layer_col"),W=R.id("room_grid_width"),H=R.id("room_grid_height"),b[4]={R.id("bbox_left"),R.id("bbox_right"),R.id("bbox_top"),R.id("bbox_bottom")}; Ctx c{yo,Val(),0};
-    static const Fn hay=fns()["instance_exists"],toca=fns()["place_meeting"]; Val z(708); if(!hay(c,&z,1).si()){ r=Val(0); return true; } z=Val(820); if(hay(c,&z,1).si()){ Val p[3]={a[0],a[dir],Val(820)}; if(toca(c,p,3).si()){ r=Val(1); return true; } }
-    auto l=o->v.find(L); Obj* g=R.global.obj(); auto w=g->v.find(W),h=g->v.find(H); if(l==o->v.end()||w==g->v.end()||h==g->v.end()) return false; CapaD* q=cp(l->second); if(!q||q->tiles.empty()) return false; double nx=a[0].num()-o->x,ny=a[dir].num()-o->y,k[4]; for(int i=0;i<4;i++){ Val v; if(!R.leerInt(o,b[i],-1,v)) return false; k[i]=std::max(0.,std::min(i<2?w->second.num():h->second.num(),std::floor((v.num()+(i<2?nx:ny))/16))); }
-    for(int x=(int)k[0];x<=(int)k[1];x++) for(int y=(int)k[2];y<=(int)k[3];y++){ if(x>=q->tw||y>=q->th) continue; uint32_t t=q->tiles[y*q->tw+x]&0x7ffff; if(t==1){ r=Val(1); return true; } if(t>=2&&t<=4) return false; } r=Val(0); return true; }
 // Zonas solidas inclinadas (object95): el juego pinta un cuadrilatero en una superficie nueva y la copia a un dibujo.
 // En la Vita crear cada superficie cuesta unos 6 ms (hasta 80 ms al entrar en un lugar): aqui se calcula en el procesador.
 int sprNuevo(int,int,int,int,std::vector<std::vector<uint8_t>>);

@@ -6,9 +6,9 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Actividades sin probar: clases y exámenes, comedor, pesca, bicicleta, ping-pong, trabajos y citas | Jugar un rato en la consola y decir si se ve y se maneja bien | |
+| Sin probar (piden objeto, hora o condición): exámenes, comedor, pesca, bicicleta, ping-pong, consola y solitario de casa, trabajos y citas | Jugar un rato en la consola y decir si se ve y se maneja bien | |
 | Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
-| Ver el icono y la LiveArea nuevos en la Vita (al medir seguía abierta la página vieja). Quitar de `atajos.cpp` y `dib.cpp` los atajos de Rusted Moss que aquí no se usan | Subir relojes, si hiciera falta | |
+| Ver el icono y la LiveArea en la Vita (la captura de pantalla falla). | Subir relojes, si hiciera falta | |
 
 ## Hitos
 | # | Hito | Estado |
@@ -23,15 +23,17 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2f | Ciudad en el día 102 (33 lugares, 59,7-60 fps, sin fallos) y batalla del instituto con un compañero, hasta 4 rivales a la vez, a 60 fps; entrada forzada con `--llama` | ✅ |
 | H2g | Historia: las 16 escenas principales (de la 3 a la 18), con la pelea del café, la de los 23 rivales del instituto y el final hasta los créditos, a 60 fps y con los mismos pasos que en PC. Mandos automáticos: se salta de una escena a otra, las esperas de días no se juegan, y en las peleas se rellena la vida de Ringo y, en la grande, se baja la de los rivales | ✅ |
 | H2h | Actividades: máquina de póquer, billar, máquina de música, leer, estudiar, dormir, café, barras del parque, báscula, máquina expendedora y taquilla, sin errores y sin fotogramas lentos al usarlas salvo al guardar (Ringo colocado con `--actividad`) | ✅ |
+| H2i | Clases (sala `rm_school_17`, forzada con `--llama`): 60 fps, un fotograma de 29 ms al entrar | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
-| H5 | Publicación: 0.1.0-alpha (VPK público solo con el motor, arte propio) | ✅ |
+| H5 | Publicación: 0.1.1 (VPK público solo con el motor, arte propio) | ✅ |
 
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
 | 23-12-2026 (0.1.0-alpha) | `c141f09547ded9f2fb9170a98e689aacde3cec1f03e993bb9b029982394dc362` | 40 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 77 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 | 23-12-2026 (tras la alpha, sin publicar) | `c841110148059bdf2612eeef496d38797034bd202c756e8c2c0a21e58f1ee5d6` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 60 en las actividades; sentarse al póquer, 91 ms (antes 271) | 444/222 | ✅ |
+| 24-12-2026 (0.1.1) | `cf67e97b1fb9e58778120ea36a8d40c1464f33664e3cc0ea447731974f260cc0` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar y continuar bien | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 
@@ -40,6 +42,8 @@ Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms
 |---|---|---|
 | Zonas sólidas inclinadas (`object95`) calculadas en el procesador, sin superficies. Formas idénticas a las de la gráfica en PC (155 de 155) | Entrar: media 87 → 55 ms, máximo 161 → 68; fotogramas de más de 25 ms tras entrar: 14 → 0 | `RM_SIN_ATAJOS=1` (PC) |
 | Leer y escribir un dato suelto de `sv_st.db` sin convertir el archivo entero (`read_sv_st_value`, `set_sv_st_value`). Archivo idéntico byte a byte al del PC | Entrar en 23 lugares de la historia: media 62 → 46 ms, máximo 93 → 72; lógica 36 → 18 ms. Fotogramas de más de 25 ms en 3 min 40 s: 72 → 49 | `RM_SIN_ATAJOS=1` (PC) |
+
+Todo el código del juego (1079 códigos) no pide ninguna función que falte en el motor (`RM_FALTAS=1` en PC, 24-12-2026). No prueba que las actividades sin probar funcionen.
 
 ## Recortes hechos (desactivables)
 | Recorte | Por qué | Cómo se desactiva |
