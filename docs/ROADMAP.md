@@ -8,7 +8,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 |---|---|---|
 | Días sueltos entre escenas (exámenes, trabajos, citas): no se han jugado | Jugar un rato en la consola y decir si se ve y se maneja bien | |
 | Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
-| Ver el icono y la LiveArea nuevos en la Vita (al medir seguía abierta la página vieja). Elegir licencia. Quitar de `atajos.cpp` y `dib.cpp` los atajos de Rusted Moss que aquí no se usan | Subir relojes, si hiciera falta | |
+| Ver el icono y la LiveArea nuevos en la Vita (al medir seguía abierta la página vieja). Quitar de `atajos.cpp` y `dib.cpp` los atajos de Rusted Moss que aquí no se usan | Subir relojes, si hiciera falta | |
 
 ## Hitos
 | # | Hito | Estado |
