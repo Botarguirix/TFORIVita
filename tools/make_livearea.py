@@ -27,19 +27,20 @@ def escena(w, h, suelo=.80, semilla=4):
 
 def texto(im, x, y, t, alto, col=(255, 240, 214)):
     f = ImageFont.load_default(16); b = f.getbbox(t); m = Image.new('L', (b[2] - b[0] + 2, b[3] - b[1] + 2)); ImageDraw.Draw(m).text((1 - b[0], 1 - b[1]), t, 255, font=f)
-    k = alto / m.height; m = m.point(lambda v: 255 if v > 110 else 0).resize((int(m.width * k), alto), Image.NEAREST); x = int(x - m.width / 2)
-    for dx, dy, c in ((3, 3, (20, 16, 30)), (0, 0, col)): im.paste(c, (x + dx, y + dy), m)
+    k = max(1, round(alto / m.height)); m = m.point(lambda v: 255 if v > 110 else 0).resize((m.width * k, m.height * k), Image.NEAREST); x = int(x - m.width / 2)
+    o = (20, 16, 30); g = 2 if k < 4 else 3
+    for dx, dy, c in [(a * g, b * g, o) for a in (-1, 0, 1) for b in (-1, 0, 1)] + [(0, 0, col)]: im.paste(c, (x + dx, y + dy), m)
 
 def guarda(im, nombre):
     p = os.path.join(RAIZ, nombre); os.makedirs(os.path.dirname(p), exist_ok=True); q = im.convert('RGB').quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     pal = q.getpalette()[:768]; q.putpalette(pal + [0] * (768 - len(pal))); q.save(p, optimize=True); z = Image.open(p); assert z.mode == 'P' and len(z.getpalette()) == 768, p
 
-i = escena(128, 128, .84); texto(i, 64, 14, 'TFoRI', 30); texto(i, 64, 52, 'VITA', 18, (250, 204, 120)); guarda(i, 'icon0.png')
+i = escena(128, 128, .84); texto(i, 64, 32, 'TFoRI', 26); texto(i, 64, 64, 'VITA', 26, (250, 204, 120)); guarda(i, 'icon0.png')
 i = escena(960, 544); texto(i, 480, 90, 'TFoRI Vita', 90); texto(i, 480, 205, 'unofficial port', 34, (250, 204, 120)); guarda(i, 'pic0.png')
 i = escena(840, 500); texto(i, 420, 36, 'TFoRI Vita', 64); texto(i, 420, 116, 'needs your own Steam copy', 24, (250, 204, 120)); guarda(i, 'livearea/contents/bg.png')
 i = escena(280, 158, .84, 9); texto(i, 140, 26, 'START', 40); guarda(i, 'livearea/contents/startup.png')
 open(os.path.join(RAIZ, 'livearea/contents/template.xml'), 'w', encoding='utf8', newline='\n').write('''<?xml version="1.0" encoding="utf-8"?>
-<livearea style="a1" format-ver="01.00" content-rev="1">
+<livearea style="a1" format-ver="01.00" content-rev="2">
   <livearea-background>
     <image>bg.png</image>
   </livearea-background>

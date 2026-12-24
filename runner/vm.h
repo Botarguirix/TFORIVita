@@ -8,7 +8,7 @@ struct Base{ int rc=0; uint32_t ix=0; uint8_t caja=0; virtual ~Base(){} };
 struct Str:Base{ std::string s; }; struct Val; struct Arr; struct Obj;
 enum Tipo:uint8_t{ T_IND,T_REAL,T_INT,T_BOOL,T_NULO,T_NDEF,T_FUN,T_STR,T_ARR,T_OBJ };
 struct Val{ Tipo t=T_IND; union{ double d; int64_t i; Base* b; };
-    Val():i(0){} Val(double x):t(T_REAL),d(x){} Val(int x):t(T_REAL),d(x){} Val(bool x):t(T_BOOL),i(x){} Val(const std::string& s):t(T_STR),i(0){ auto* p=new Str; p->s=s; b=p; p->rc=1; } Val(const char* s):Val(std::string(s)){}
+    Val():i(0){} Val(double x):t(T_REAL),d(x){} Val(int x):t(T_REAL),d(x){} Val(bool x):t(T_BOOL),i(x){} Val(const std::string& s):t(T_STR),i(0){ auto* p=new Str; p->s=s; b=p; p->rc=1; } Val(std::string&& s):t(T_STR),i(0){ auto* p=new Str; p->s=std::move(s); b=p; p->rc=1; } Val(const char* s):Val(std::string(s)){}
     Val(Tipo k,Base* p):t(k),i(0){ b=p; p->rc++; } /* i(0): en la Vita el puntero ocupa 4 de los 8 bytes y comparar() mira los 8 */ static Val ent(int64_t x){ Val v; v.t=T_INT; v.i=x; return v; } static Val fun(int x){ Val v; v.t=T_FUN; v.i=x; return v; }
     Val(const Val& o):t(o.t),i(o.i){ if(t>=T_STR) b->rc++; } Val(Val&& o) noexcept:t(o.t),i(o.i){ o.t=T_IND; o.i=0; }
     Val& operator=(Val o) noexcept{ std::swap(t,o.t); std::swap(i,o.i); return *this; } ~Val(){ if(t>=T_STR&&--b->rc==0) delete b; }

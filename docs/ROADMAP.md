@@ -6,9 +6,9 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Sin probar (piden objeto, hora o condición): exámenes, comedor, pesca, bicicleta, ping-pong, consola y solitario de casa, trabajos y citas | Jugar un rato en la consola y decir si se ve y se maneja bien | |
-| Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
-| Ver el icono y la LiveArea en la Vita (la captura de pantalla falla). | Subir relojes, si hiciera falta | |
+| Sin probar (piden objeto, hora o condición): exámenes, comedor, citas y los trabajos salvo el del videoclub | Jugar un rato en la consola y decir si se ve y se maneja bien | |
+| Bajar los tirones: 36-38 ms al guardar (antes 46-49, y ~90 al principio; lo que más pesa: pasar las tablas a texto, 8 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
+| Portada (LiveArea): en la .73 sale la genérica; falta mirarla tras reiniciar la consola (en TransistorVita, al reinstalar, el menú enseñaba la anterior hasta reiniciar). El icono ya se ve bien. | Subir relojes, si hiciera falta | |
 
 ## Hitos
 | # | Hito | Estado |
@@ -24,6 +24,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2g | Historia: las 16 escenas principales (de la 3 a la 18), con la pelea del café, la de los 23 rivales del instituto y el final hasta los créditos, a 60 fps y con los mismos pasos que en PC. Mandos automáticos: se salta de una escena a otra, las esperas de días no se juegan, y en las peleas se rellena la vida de Ringo y, en la grande, se baja la de los rivales | ✅ |
 | H2h | Actividades: máquina de póquer, billar, máquina de música, leer, estudiar, dormir, café, barras del parque, báscula, máquina expendedora y taquilla, sin errores y sin fotogramas lentos al usarlas salvo al guardar (Ringo colocado con `--actividad`) | ✅ |
 | H2i | Clases (sala `rm_school_17`, forzada con `--llama`): 60 fps, un fotograma de 29 ms al entrar | ✅ |
+| H2j | Pesca (un lance entero), consola, solitario, bicicleta, ping-pong y trabajo del videoclub: 60 fps, un fotograma de 26-31 ms como mucho. Puestos a la fuerza; en el ping-pong sale una vez «`npc_id` sin definir», probablemente por entrar sin pasar por el entrenador | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
 | H5 | Publicación: 0.1.1 (VPK público solo con el motor, arte propio) | ✅ |
@@ -34,6 +35,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | 23-12-2026 (0.1.0-alpha) | `c141f09547ded9f2fb9170a98e689aacde3cec1f03e993bb9b029982394dc362` | 40 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 77 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 | 23-12-2026 (tras la alpha, sin publicar) | `c841110148059bdf2612eeef496d38797034bd202c756e8c2c0a21e58f1ee5d6` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 60 en las actividades; sentarse al póquer, 91 ms (antes 271) | 444/222 | ✅ |
 | 24-12-2026 (0.1.1) | `cf67e97b1fb9e58778120ea36a8d40c1464f33664e3cc0ea447731974f260cc0` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar y continuar bien | 444/222 | ✅ |
+| 24-12-2026 (tras la 0.1.1, sin publicar) | `5d2cdf4bc6155379831978d221ef8d68c1fce6820d7f8bd61d292cf487a830f6` | sin medir de nuevo | sin medir de nuevo | guardar: 36-38 ms (antes 46-49) | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

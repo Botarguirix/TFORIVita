@@ -35,6 +35,7 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 - **Tirón de 45 ms cada 5 s**: era el propio registro escribiendo en la tarjeta. Ahora escribe otro hilo.
 - **Tirón de 190 ms al guardar**: el juego reescribe archivos de 240 KB. Ahora quedan en memoria y los escribe otro hilo; baja a 50-60 ms.
 - **Guardar, de ~90 a ~50 ms** (medido en la Vita guardando en la ranura usada): leer líneas con dos `memchr` en vez de mirar letra a letra (36 → 4 ms) y convertir las tablas a hexadecimal de golpe (27 → 17 ms). La partida sale idéntica byte a byte.
+- **Guardar, de 46-49 a 36-38 ms**: dos letras hexadecimales de golpe con una tabla, casillas a cero ya escritas de antemano y sin copiar el archivo entero al cerrarlo ni al devolver un texto. En PC, partidas idénticas; en la Vita solo cambia la fecha.
 - **Con las dos ranuras usadas** el archivo ronda 960 KB, pasaba del límite en memoria (512 KB) y la primera lectura tardaba 280 ms. Límite subido a 2 MB por archivo.
 - **Probar en una consola con la partida de alguien**: copiarla al PC con su SHA-256, mover `partidas/` a `partidas_usuario_FECHA/`, probar con otra carpeta y volver a moverla. El juego no llega a escribir en la buena.
 - Para forzar un guardado: `--llama "1201,save_g_auto@obj_DB_39,1"` (el último número es la ranura). **Escribe en la partida**: copiar antes `partidas/` y reponerla después subiendo con un nombre nuevo y moviendo (vita-agent da por hecha una subida ya repetida).

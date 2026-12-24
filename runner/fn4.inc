@@ -31,7 +31,7 @@ static Inst* enLinea(Ctx& c,double x1,double y1,double x2,double y2,const Val& o
     return r; }
 static Val oNadie(Inst* i){ return i?Val(T_OBJ,i):Val(-4); }
 bool leeArchivo(const std::string& n,std::string& t){ bool ok; t=lee(n,ok); return ok; }
-bool escribeArchivo(const std::string& n,const std::string& t){ return escribe(n,t); }
+bool escribeArchivo(const std::string& n,std::string t){ return escribe(n,std::move(t)); }
 static void registrar4(){
     F("collision_rectangle"){ NU return oNadie(enZona(c,a[0].num(),a[1].num(),a[2].num(),a[3].num(),a[4],k>5&&a[5].si(),k>6&&a[6].si())); };
     F("collision_point"){ NU return oNadie(enZona(c,a[0].num(),a[1].num(),a[0].num(),a[1].num(),a[2],k>3&&a[3].si(),k>4&&a[4].si())); };
