@@ -6,7 +6,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Sin probar (piden objeto, hora o condición): exámenes, comedor, citas y los trabajos salvo el del videoclub | Jugar un rato en la consola y decir si se ve y se maneja bien | |
+| Actividades: no queda ninguna conocida sin probar. (No hay comedor, sino dos cafeterías; las citas solo se han visto en diálogos y el único trabajo encontrado en el código es el del videoclub) | Jugar un rato en la consola y decir si se ve y se maneja bien | |
 | Bajar los tirones: 36-38 ms al guardar (antes 46-49, y ~90 al principio; lo que más pesa: pasar las tablas a texto, 8 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
 | Portada (LiveArea): en la .73 sale la genérica; falta mirarla tras reiniciar la consola (en TransistorVita, al reinstalar, el menú enseñaba la anterior hasta reiniciar). El icono ya se ve bien. | Subir relojes, si hiciera falta | |
 
@@ -24,7 +24,8 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2g | Historia: las 16 escenas principales (de la 3 a la 18), con la pelea del café, la de los 23 rivales del instituto y el final hasta los créditos, a 60 fps y con los mismos pasos que en PC. Mandos automáticos: se salta de una escena a otra, las esperas de días no se juegan, y en las peleas se rellena la vida de Ringo y, en la grande, se baja la de los rivales | ✅ |
 | H2h | Actividades: máquina de póquer, billar, máquina de música, leer, estudiar, dormir, café, barras del parque, báscula, máquina expendedora y taquilla, sin errores y sin fotogramas lentos al usarlas salvo al guardar (Ringo colocado con `--actividad`) | ✅ |
 | H2i | Clases (sala `rm_school_17`, forzada con `--llama`): 60 fps, un fotograma de 29 ms al entrar | ✅ |
-| H2j | Pesca (un lance entero), consola, solitario, bicicleta, ping-pong y trabajo del videoclub: 60 fps, un fotograma de 26-31 ms como mucho. Puestos a la fuerza; en el ping-pong sale una vez «`npc_id` sin definir», probablemente por entrar sin pasar por el entrenador | ✅ |
+| H2j | Pesca (un lance entero), consola, solitario, bicicleta, ping-pong y trabajo del videoclub: 60 fps, un fotograma de 26-31 ms como mucho. Puestos a la fuerza (el aviso de `npc_id` del ping-pong era de eso: entrando por la mesa no sale) | ✅ |
+| H2k | Examen del sábado y notas en el tablón, clase de la mañana con la charla de después, ping-pong con un compañero y solitario de la azotea, dar leche al gato e investigar en casa: 60 fps, 0 errores; solo tirones al cambiar de lugar (26-42 ms). Objetos, día y hora puestos con `--llama` | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
 | H5 | Publicación: 0.1.1 (VPK público solo con el motor, arte propio) | ✅ |

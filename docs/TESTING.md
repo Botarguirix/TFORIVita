@@ -57,6 +57,7 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 
 - **Tirón de 271 ms al sentarse al póquer**: el juego guarda dos veces seguidas y el motor, al cerrar el archivo, volvía a crear las carpetas; `sceIoMkdir` espera a que la tarjeta termine la escritura anterior. Cada carpeta se crea ahora una vez: 91 ms. Vale para cualquier motor que escriba en otro hilo.
 - **Medidas repetidas en la Vita**: si `prueba.txt` es idéntico a uno ya subido, vita-agent lo da por subido y queda el anterior. Añadir `--marca` y la hora.
+- **Actividades con condición** (`--actividad 1400,LUGAR,K` más `--llama`): examen, `room_goto` a la sala 18 con `dayofweek=6,hour=9`; clase, lugar 59 con `hour=9`; ping-pong, lugar 53 con el objeto 49 a 2 y un compañero en `$nakama_list`; solitario de la azotea, lugar 53 con `$grid_npc,13,46,0`; gato, lugar 20 con el objeto 21 y `$grid_settings,74,1,1`. El número de sala de `room_goto` es el que sale en `[sala]`, no el del nombre.
 - **Las actividades guardan la partida**: reponer una limpia antes de cada medida (`work/repon.sh`), con la del usuario apartada.
 
 ## LiveArea personal

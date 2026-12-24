@@ -25,7 +25,7 @@ Motor propio para jugar en PS Vita a **tu copia de Steam** de *The friends of Ri
 - Memoria: unos 76 MiB de RAM y 77 de VRAM. Relojes 444/222 MHz.
 
 ## Problemas conocidos
-- Sin probar: exámenes, comedor, pesca, bicicleta, ping-pong, consola y solitario de casa, trabajos y citas.
+- Las actividades se han probado con mandos automáticos y objetos, día y hora puestos a mano, no jugando de forma normal.
 - **Nadie lo ha jugado entero de seguido.** Las pruebas usan mandos automáticos y saltan de escena en escena, con ayudas en las peleas.
 - Tirón corto al entrar en algunos lugares y de unos 50 ms al guardar.
 - El sonido y el tacto de los controles están sin valorar por una persona.
