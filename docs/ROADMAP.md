@@ -28,7 +28,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2k | Examen del sábado y notas en el tablón, clase de la mañana con la charla de después, ping-pong con un compañero y solitario de la azotea, dar leche al gato e investigar en casa: 60 fps, 0 errores; solo tirones al cambiar de lugar (26-42 ms). Objetos, día y hora puestos con `--llama` | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
-| H5 | Publicación: 0.1.1 (VPK público solo con el motor, arte propio) | ✅ |
+| H5 | Publicación: 0.1.2 (VPK público solo con el motor, arte propio) | ✅ |
 
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
@@ -36,7 +36,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | 23-12-2026 (0.1.0-alpha) | `c141f09547ded9f2fb9170a98e689aacde3cec1f03e993bb9b029982394dc362` | 40 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 77 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 | 23-12-2026 (tras la alpha, sin publicar) | `c841110148059bdf2612eeef496d38797034bd202c756e8c2c0a21e58f1ee5d6` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 60 en las actividades; sentarse al póquer, 91 ms (antes 271) | 444/222 | ✅ |
 | 24-12-2026 (0.1.1) | `cf67e97b1fb9e58778120ea36a8d40c1464f33664e3cc0ea447731974f260cc0` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar y continuar bien | 444/222 | ✅ |
-| 24-12-2026 (tras la 0.1.1, sin publicar) | `5d2cdf4bc6155379831978d221ef8d68c1fce6820d7f8bd61d292cf487a830f6` | sin medir de nuevo | sin medir de nuevo | guardar: 36-38 ms (antes 46-49) | 444/222 | ✅ |
+| 24-12-2026 (0.1.2) | `d8c60bd3f7ef4199c7798df8ec2066ea077a85fe132c5d4d7d0b5659d5b7bda7` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar 36-38 ms (antes 46-49); guardar y continuar bien | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

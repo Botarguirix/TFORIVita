@@ -6,14 +6,14 @@ Es un motor propio que ejecuta el `data.win` **original** de la versión de Stea
 
 El repositorio contiene solo el motor y las herramientas: ni datos, ni código, ni arte, ni música del juego.
 
-## Estado: 0.1.1, con partes sin probar
+## Estado: 0.1.2, sin una partida entera jugada por una persona
 Descarga: [Releases](https://github.com/Botarguirix/TFORIVita/releases). El VPK lleva solo el motor.
 
 - En una Vita real (PCH-1001, firmware 3.65) se ha visto: el prólogo entero hasta el día 2, guardar (automático y a mano), cerrar y continuar la partida, y los 33 lugares de la ciudad, a unos 60 fps. Las pruebas se hacen con mandos automáticos.
 - También en la Vita, a 60 fps: peleas en la ciudad contra 2 y contra 4 rivales, la ciudad en el día 102 y la batalla del instituto (hasta 4 rivales a la vez, con la entrada forzada).
 - La historia principal, escena a escena hasta los créditos, también a 60 fps en la Vita (saltando de una a otra, con ayudas en las peleas).
-- También a 60 fps: clases y actividades (póquer, billar, estudiar, dormir, café, parque, máquinas…).
-- Sin probar: una partida entera de seguido, día a día; exámenes, comedor, pesca, bicicleta, ping-pong, consola de casa, trabajos y citas.
+- También a 60 fps: clases, examen y actividades (póquer, billar, estudiar, dormir, café, parque, pesca, bicicleta, ping-pong, consola, videoclub…).
+- Sin probar: una partida entera de seguido, día a día, jugada por una persona.
 
 Detalle en [docs/ROADMAP.md](docs/ROADMAP.md) y [docs/TESTING.md](docs/TESTING.md).
 
