@@ -1,4 +1,5 @@
 // Funciones integradas de GameMaker que no dibujan.
+#include <unordered_set>
 #include <dirent.h>
 #include "extra.h"
 #include "vm.h"
@@ -56,7 +57,7 @@ bool celdaArchivo(const std::string& n,double pos,double& v,bool pon){ if(n.empt
 // se recuerda la respuesta hasta que el juego escribe o borra algo.
 static std::unordered_map<std::string,bool> hayM;
 static bool hay(const std::string& n){ auto i=hayM.find(n); if(i!=hayM.end()) return i->second; bool ok=false; if(!n.empty()&&n.find("..")==std::string::npos&&n.find(':')==std::string::npos){ std::string q=n; std::replace(q.begin(),q.end(),'\\','/'); if(enMem(plat::partida(q.c_str()),nullptr)) return hayM[n]=true; size_t b=R.D.ruta.find_last_of("/\\"); for(auto& s:{plat::partida(q.c_str()),R.D.ruta.substr(0,b+1)+q}) if(FILE* f=fopen(s.c_str(),"rb")){ fclose(f); ok=true; break; } } return hayM[n]=ok; }
-static bool escribe(const std::string& n,const std::string& t){ hayM.clear(); if(n.empty()||n.find("..")!=std::string::npos||n.find(':')!=std::string::npos) return false; std::string q=n; std::replace(q.begin(),q.end(),'\\','/'); size_t z=q.rfind('/'); if(z!=std::string::npos) plat::carpeta(plat::partida(q.substr(0,z).c_str())); recuerda(plat::partida(q.c_str()),t,true); return !falloP; }
+static bool escribe(const std::string& n,const std::string& t){ hayM.clear(); if(n.empty()||n.find("..")!=std::string::npos||n.find(':')!=std::string::npos) return false; std::string q=n; std::replace(q.begin(),q.end(),'\\','/'); size_t z=q.rfind('/'); /* cada carpeta una vez: crearla espera a la tarjeta, y si otra partida se esta escribiendo eran 180 ms */ if(z!=std::string::npos){ static std::unordered_set<std::string> hechas; const std::string d=plat::partida(q.substr(0,z).c_str()); if(hechas.insert(d).second) plat::carpeta(d); } recuerda(plat::partida(q.c_str()),t,true); return !falloP; }
 bool escribeJuego(const std::string& n,const std::string& t){ return escribe(n,t); }
 void registrarDibujo(); void registrarSonido(); void registrar2(); static decltype(bu)* buP=&bu;
 std::vector<uint8_t>* datosBuf(const Val& v){ return &buP->de(v,"el buffer").d; } size_t* posBuf(const Val& v){ return &buP->de(v,"el buffer").p; } int bufNuevo(std::vector<uint8_t> d){ int i=bu.nuevo(); bu.v[i]->d=std::move(d); bu.v[i]->tipo=1; return i; }

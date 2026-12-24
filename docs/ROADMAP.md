@@ -6,7 +6,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Días sueltos entre escenas (exámenes, trabajos, citas): no se han jugado | Jugar un rato en la consola y decir si se ve y se maneja bien | |
+| Actividades sin probar: clases y exámenes, comedor, pesca, bicicleta, ping-pong, trabajos y citas | Jugar un rato en la consola y decir si se ve y se maneja bien | |
 | Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
 | Ver el icono y la LiveArea nuevos en la Vita (al medir seguía abierta la página vieja). Quitar de `atajos.cpp` y `dib.cpp` los atajos de Rusted Moss que aquí no se usan | Subir relojes, si hiciera falta | |
 
@@ -22,6 +22,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2e | Pelea en la ciudad contra 2 rivales: atacan, reciben y caen; 60 fps sin fotogramas de más de 25 ms. Y contra la banda de 4 (Ringo pierde, despierta en casa y se guarda): 60 fps, uno de 26 ms al empezar; mismos golpes, paso a paso, que en PC (mandos automáticos) | ✅ |
 | H2f | Ciudad en el día 102 (33 lugares, 59,7-60 fps, sin fallos) y batalla del instituto con un compañero, hasta 4 rivales a la vez, a 60 fps; entrada forzada con `--llama` | ✅ |
 | H2g | Historia: las 16 escenas principales (de la 3 a la 18), con la pelea del café, la de los 23 rivales del instituto y el final hasta los créditos, a 60 fps y con los mismos pasos que en PC. Mandos automáticos: se salta de una escena a otra, las esperas de días no se juegan, y en las peleas se rellena la vida de Ringo y, en la grande, se baja la de los rivales | ✅ |
+| H2h | Actividades: máquina de póquer, billar, máquina de música, leer, estudiar, dormir, café, barras del parque, báscula, máquina expendedora y taquilla, sin errores y sin fotogramas lentos al usarlas salvo al guardar (Ringo colocado con `--actividad`) | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
 | H5 | Publicación: 0.1.0-alpha (VPK público solo con el motor, arte propio) | ✅ |
@@ -30,6 +31,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
 | 23-12-2026 (0.1.0-alpha) | `c141f09547ded9f2fb9170a98e689aacde3cec1f03e993bb9b029982394dc362` | 40 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 77 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
+| 23-12-2026 (tras la alpha, sin publicar) | `c841110148059bdf2612eeef496d38797034bd202c756e8c2c0a21e58f1ee5d6` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 60 en las actividades; sentarse al póquer, 91 ms (antes 271) | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

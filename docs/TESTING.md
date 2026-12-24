@@ -8,6 +8,7 @@
 | `--rama "código paso[,código paso]"` | opción, PC y Vita | Lo mismo desde `prueba.txt`, y además qué se compara. Sirve para comparar la Vita con el PC línea a línea |
 | `--llama "PASO[+CADA],script,args"` | opción, PC y Vita, se puede repetir | Llama a un script o función del motor como `obj_stats_10`. `nombre=valor` pone antes una variable, `$nombre` la pasa como argumento, `%XX` para letras no ASCII |
 | `--mide 1` | opción, PC y Vita | En cada `[lento]` añade `[dibujo]`: qué códigos de dibujo tardan, superficies creadas y envío a la gráfica; y `[logica]`, qué funciones del motor tardan |
+| `--actividad PASO,LUGAR,K` | opción, PC y Vita | Lleva a Ringo al triángulo K de ese lugar (juegos, estudiar, dormir…) para pulsar ahí con `--mando`; lista los triángulos y su tipo. `work/act.sh` (PC) y `work/vact.sh` (Vita) |
 | `--precarga 0` | opción | No prepara el código al arrancar (para medir la diferencia) |
 | `tools/busca.py` | PC | Qué códigos leen o escriben una variable |
 | `RM_DXT=1` | entorno, PC | Usa las mismas páginas de 8 bits que la Vita |
@@ -52,6 +53,10 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 - **La partida se escribía encima de la anterior**: un corte en ese momento la rompía. Ahora se escribe en `.tmp` y se sustituye al final; `recuperaPartidas` arregla el resto al arrancar (`[partida]` en el registro). Probado en la Vita guardando sin parar y cerrando el juego.
 - Volcados `psp2core-*.psp2dmp`: `python -I tools/volcado.py VOLCADO build/vita/musgo` dice en qué función cayó.
 - Descomprimir una página de 4096×4096 entera agotaba la memoria: ahora se hace por tiras.
+
+- **Tirón de 271 ms al sentarse al póquer**: el juego guarda dos veces seguidas y el motor, al cerrar el archivo, volvía a crear las carpetas; `sceIoMkdir` espera a que la tarjeta termine la escritura anterior. Cada carpeta se crea ahora una vez: 91 ms. Vale para cualquier motor que escriba en otro hilo.
+- **Medidas repetidas en la Vita**: si `prueba.txt` es idéntico a uno ya subido, vita-agent lo da por subido y queda el anterior. Añadir `--marca` y la hora.
+- **Las actividades guardan la partida**: reponer una limpia antes de cada medida (`work/repon.sh`), con la del usuario apartada.
 
 ## Ciclo en la Vita
 1. Permiso del usuario y turno: `../_VitaComun/guias/TURNOS_DE_VITAS.md`.
