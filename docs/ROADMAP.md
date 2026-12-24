@@ -7,8 +7,8 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
 | Días sueltos entre escenas (exámenes, trabajos, citas): no se han jugado | Jugar un rato en la consola y decir si se ve y se maneja bien | |
-| Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 46 ms de media al entrar en un lugar (máximo 72; antes 62 y 93): queda montar la sala (~18 ms) y el primer dibujo (~10 ms, uno de 38) | Escuchar el sonido | |
-| Quitar los restos de Rusted Moss (logros y menú MODS en `extra.cpp`, `atajos.cpp`); fuente propia del menú | Subir relojes, si hiciera falta | |
+| Bajar los tirones: ~50 ms al guardar (antes ~90; lo que más pesa: pasar las tablas a texto, 17 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
+| Ver el icono y la LiveArea nuevos en la Vita (al medir seguía abierta la página vieja). Elegir licencia. Quitar de `atajos.cpp` y `dib.cpp` los atajos de Rusted Moss que aquí no se usan | Subir relojes, si hiciera falta | |
 
 ## Hitos
 | # | Hito | Estado |
@@ -24,12 +24,12 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2g | Historia: las 16 escenas principales (de la 3 a la 18), con la pelea del café, la de los 23 rivales del instituto y el final hasta los créditos, a 60 fps y con los mismos pasos que en PC. Mandos automáticos: se salta de una escena a otra, las esperas de días no se juegan, y en las peleas se rellena la vida de Ringo y, en la grande, se baja la de los rivales | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
-| H5 | Publicación (VPK público solo con el motor) | ⬜ |
+| H5 | Publicación: 0.1.0-alpha (VPK público solo con el motor, arte propio) | ✅ |
 
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
 |---|---|---|---|---|---|---|
-| 23-12-2026 | `f5c148e07cd5fb6a5cc158419fa03dbd9ca9bb80ff57a0865de660a36d943e1b` | 39 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 75 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
+| 23-12-2026 (0.1.0-alpha) | `c141f09547ded9f2fb9170a98e689aacde3cec1f03e993bb9b029982394dc362` | 40 MiB de montón, con todo el código ya preparado (reserva 128) + 36 MiB de vitaGL (reserva 104) | 77 de 96 MiB | 60 (pelea: 5-7 ms de trabajo por fotograma) | 444/222 (los pide el programa) | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

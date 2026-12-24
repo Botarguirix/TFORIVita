@@ -10,7 +10,7 @@
 extern bool gSalto;
 using namespace plat; void vaciaPartidas(); void recuperaPartidas(); void presentaJuego(); void presentaQuieto(bool primera); void ponMando(const Mando&); void pasoTemporizadores();
 // Guion de pruebas: "60=CRUZ,90=ABA:20" pulsa el boton en ese paso (y lo mantiene N pasos)
-void sonidoFuera(); void perfil(bool);
+void sonidoFuera(); void perfil(bool); void perfilLento();
 // Vigia (solo Vita): si el juego deja de avanzar, anota en que codigo esta para poder arreglarlo
 #ifdef __vita__
 static void vigia(){ int64_t antes=-1,in0=0; int quieto=0; for(;;){ plat::duerme(1000); int64_t p=R.pasos; if(p!=antes||p==0){ antes=p; quieto=0; in0=R.instr; continue; } if(++quieto%5==0&&quieto<=30){ int c=R.codAct; registro("[vigia] %d s sin avanzar: sala %d, codigo %s, %lld instrucciones desde que paro\n",quieto,R.sala,c>=0&&c<(int)R.D.cod.size()?R.D.cod[c].n.c_str():"(motor)",(long long)(R.instr-in0)); } } }
@@ -58,7 +58,7 @@ std::vector<std::string> ar;
 #ifdef PERFIL
     perfil(false);
 #endif
-    gfx::prepara(); t=segundos(); recuperaPartidas(); extra::antes(); ponAtajos(); R.globales(); registro("[vm] globales en %.2f s\n",segundos()-t); extra::iniciar(rec.ini!=0);
+    gfx::prepara(); t=segundos(); recuperaPartidas();  ponAtajos(); R.globales(); registro("[vm] globales en %.2f s\n",segundos()-t); extra::iniciar(rec.ini!=0);
 #ifdef __vita__
     hilo(vigia,2);
 #endif
@@ -67,7 +67,7 @@ std::vector<std::string> ar;
     
     while(!R.fin&&cuadro(m)){
 #ifdef PERFIL
-        if(!pf1){ pf0=pasos-600; pf1=pasos-1; } if(!pfOn&&R.pasos>=pf0&&R.pasos<pf1){ pfOn=true; perfil(false); } if(pfOn&&R.pasos>=pf1){ pfOn=false; pf0=1<<30; perfil(true); }
+        if(pf1&&pf0==pf1){ /* --perfil 1,1: detalle de cada fotograma lento */ static double tp0=0; double z=segundos(); if(R.pasos>pf0&&(z-tp0)*1000>25) perfilLento(); perfil(false); tp0=segundos(); } else if(!pf1){ pf0=pasos-600; pf1=pasos-1; } if(pf0!=pf1&&!pfOn&&R.pasos>=pf0&&R.pasos<pf1){ pfOn=true; perfil(false); } if(pfOn&&R.pasos>=pf1){ pfOn=false; pf0=1<<30; perfil(true); }
 #endif
         double ahora=segundos(),ms=(ahora-tAnt)*1000; tAnt=ahora; if(ms>peorMs) peorMs=ms; if(ms>25){ lentos++; if(R.pasos>1) registro("[lento] paso %d sala %s: %.0f ms; logica %.0f, dibujo %.0f, espera %.0f; preparar codigo %.0f\n",(int)R.pasos,R.S.n.c_str(),ms,uL*1000,uD*1000,uP*1000,(gPrepT-prepA)*1000); informeDibujo(); if(gMideGl) informeFun(); } if(gMideGl) reiniciaFun(); prepA=gPrepT; uL=uD=uP=0; guiado(guion,(int)(R.pasos+pausa),m); if(extra::paso(m,ms)){ pausa++; presentaQuieto(!parado); parado=true; extra::dibuja(); if(cada&&(R.pasos+pausa)%cada==0){ char z[32]; snprintf(z,32,"_%05d.bmp",(int)(R.pasos+pausa)); captura((std::string(cap?cap:"cap")+z).c_str()); } presentar(); if(pasos&&pausa>20000) break; continue; } parado=false; if(gp&&R.pasos>=gp&&(R.pasos-gp)%gn==0){ int q=g0+(int)(R.pasos-gp)/gn; if(q>=g1) break; R.irA=q; } if(!rec.paso((int)R.pasos)||!lug.paso((int)R.pasos)) break; t=segundos(); ponMando(m); pasoTemporizadores(); R.paso(); huella(); if(!mira.empty()) mirar(mira); for(auto& ll:llamadas) if(R.pasos==ll.prox){ ll.prox=ll.cada?R.pasos+ll.cada:-1; llamar(ll.q); } double dl=segundos()-t; tl+=dl; uL=dl; gfx::espia=pasos&&R.pasos==espia; /* Dibujo a la mitad. "deuda": ms de retraso contra 60 pasos por segundo. Con retraso, el paso no se ensena; con adelanto (dos pasos caben de sobra) se espera, para que el juego no vaya rapido */
         // cambio de sala pendiente: GameMaker no dibuja la sala vieja y da ya el primer paso de la nueva en el mismo fotograma
@@ -76,7 +76,7 @@ std::vector<std::string> ar;
 #ifdef __vita__
         if(extra::mitad()&&deuda<-2&&!rec.ini){ duerme((int)(-deuda)); }
 #endif
-        if((fuerza||(extra::mitad()&&deuda>4))&&!gSalto){ gSalto=gfx::mudo=true; presentaJuego(); gfx::mudo=false; extra::trasDibujo(m); continue; } gSalto=false; t=segundos(); presentaJuego(); extra::trasDibujo(m); extra::dibuja(); double dd=segundos()-t; td+=dd; uD=dd; if(cada&&R.pasos%cada==0){ char z[32]; snprintf(z,32,"_%05d.bmp",(int)R.pasos); captura((std::string(cap?cap:"cap")+z).c_str()); } if(pasos&&R.pasos>=pasos){ if(cap) captura(cap); break; } t=segundos(); presentar(); uP=segundos()-t; tp+=uP; rec.cuadro((int)R.pasos,dl,dd); lug.cuadro((int)R.pasos,dl,dd); if(R.pasos%300==0){ if(gMideGl){ registro("[gl] enviar %.2f ms\n",gTGl*1000/300); gTGl=0; } { static long long pMed=0; double h=segundos(); registro("[fps] %.1f pasos/s, peor %.1f ms, %d de mas de 25 ms\n",(R.pasos-pMed)/(h-tMed),peorMs,lentos); tMed=h; pMed=(long long)R.pasos; peorMs=0; lentos=0; if(R.pasos%3600==900){ std::string z=memoria(); if(!z.empty()) registro("[mem] %s\n",z.c_str()); } } registro("[tiempo] sala %s, %d instancias, logica %.2f + dibujo %.2f + espera %.2f ms, %d dibujos, %lld instr/paso\n",R.S.n.c_str(),(int)R.insts.size(),tl*1000/300,td*1000/300,tp*1000/300,gfx::gDib,(long long)((R.instr-i0)/300)); tl=td=tp=0; i0=R.instr; } }
+        if((fuerza||(extra::mitad()&&deuda>4))&&!gSalto){ gSalto=gfx::mudo=true; presentaJuego(); gfx::mudo=false;  continue; } gSalto=false; t=segundos(); presentaJuego();  extra::dibuja(); double dd=segundos()-t; td+=dd; uD=dd; if(cada&&R.pasos%cada==0){ char z[32]; snprintf(z,32,"_%05d.bmp",(int)R.pasos); captura((std::string(cap?cap:"cap")+z).c_str()); } if(pasos&&R.pasos>=pasos){ if(cap) captura(cap); break; } t=segundos(); presentar(); uP=segundos()-t; tp+=uP; rec.cuadro((int)R.pasos,dl,dd); lug.cuadro((int)R.pasos,dl,dd); if(R.pasos%300==0){ if(gMideGl){ registro("[gl] enviar %.2f ms\n",gTGl*1000/300); gTGl=0; } { static long long pMed=0; double h=segundos(); registro("[fps] %.1f pasos/s, peor %.1f ms, %d de mas de 25 ms\n",(R.pasos-pMed)/(h-tMed),peorMs,lentos); tMed=h; pMed=(long long)R.pasos; peorMs=0; lentos=0; if(R.pasos%3600==900){ std::string z=memoria(); if(!z.empty()) registro("[mem] %s\n",z.c_str()); } } registro("[tiempo] sala %s, %d instancias, logica %.2f + dibujo %.2f + espera %.2f ms, %d dibujos, %lld instr/paso\n",R.S.n.c_str(),(int)R.insts.size(),tl*1000/300,td*1000/300,tp*1000/300,gfx::gDib,(long long)((R.instr-i0)/300)); tl=td=tp=0; i0=R.instr; } }
 #ifdef PGO_GEN
     plat::pgoVuelca();
 #endif
