@@ -58,6 +58,9 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 - **Medidas repetidas en la Vita**: si `prueba.txt` es idéntico a uno ya subido, vita-agent lo da por subido y queda el anterior. Añadir `--marca` y la hora.
 - **Las actividades guardan la partida**: reponer una limpia antes de cada medida (`work/repon.sh`), con la del usuario apartada.
 
+## LiveArea personal
+`python tools/livearea_personal.py ICONO CARGA BOTON FONDO` la monta en `vita/sce_sys_personal/` (fuera de git). Se compila aparte: `cmake -S . -B build/personal ... -DARTE_PERSONAL=ON`. Con arte del juego, ese VPK no se publica.
+
 ## Ciclo en la Vita
 1. Permiso del usuario y turno: `../_VitaComun/guias/TURNOS_DE_VITAS.md`.
 2. `tools/va.sh system snapshot` → IP y `foreground`.
