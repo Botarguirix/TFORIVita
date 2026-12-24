@@ -19,10 +19,10 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2b | El VPK arranca en la Vita, pelea del tren, diálogo y andén (mandos automáticos) | ✅ |
 | H2c | Guardar (automático y a mano), cerrar el juego y continuar, todo en la Vita; también cerrándolo a mitad de una escritura | ✅ |
 | H2d | Prólogo entero hasta el día 2 y guardado automático, a 60 fps (mandos automáticos) | ✅ |
-| H2e | Pelea en la ciudad contra 2 rivales: atacan, reciben y caen; 60 fps sin fotogramas de más de 25 ms (mandos automáticos) | ✅ |
+| H2e | Pelea en la ciudad contra 2 rivales: atacan, reciben y caen; 60 fps sin fotogramas de más de 25 ms. Y contra la banda de 4 (Ringo pierde, despierta en casa y se guarda): 60 fps, uno de 26 ms al empezar; mismos golpes, paso a paso, que en PC (mandos automáticos) | ✅ |
 | H2f | Ciudad en el día 102 (33 lugares, 59,7-60 fps, sin fallos) y batalla del instituto con un compañero, hasta 4 rivales a la vez, a 60 fps; entrada forzada con `--llama` | ✅ |
 | H3 | Partida completa jugable | ⬜ |
-| H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y una pelea de ciudad contra 2 a 60; la batalla del instituto, también a 60 | en parte ✅ |
+| H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
 | H5 | Publicación (VPK público solo con el motor) | ⬜ |
 
 ## Última build
