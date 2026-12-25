@@ -48,8 +48,9 @@ bool cuadro(Mando& m){
     auto e=[](uint8_t v){ return (v-127.5f)/127.5f; }; m.lx=e(c.lx); m.ly=e(c.ly); m.rx=e(c.rx); m.ry=e(c.ry);
     m.pulsado=b&~m.b; m.b=b; return true;
 }
-void presentar(){ vglSwapBuffers(GL_FALSE); }
+static int nPres=0; void presentar(){ nPres++; vglSwapBuffers(GL_FALSE); }
 void sinEspera(){}
+int repetidos(){ static int u=0; int n=sceDisplayGetVcount()-nPres,d=n-u; u=n; return d; } /* refrescos sin imagen nueva; la cola puede variarlo en 1 o 2 */
 void cerrar(){ if(aparte) vuelcaReg(); sceKernelExitProcess(0); }
 static int arranca(SceSize,void* a){ (*(void(**)())a)(); return sceKernelExitDeleteThread(0); }
 void hilo(void(*f)(),int n){ int t=sceKernelCreateThread("carga",arranca,0x10000100+8,0x20000,0,SCE_KERNEL_CPU_MASK_USER_0<<n,nullptr); if(t>=0) sceKernelStartThread(t,sizeof f,&f); }

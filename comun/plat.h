@@ -8,7 +8,7 @@ struct Mando { uint32_t b=0, pulsado=0; float lx=0, ly=0, rx=0, ry=0; float mx=4
 struct Vert { float x,y,u,v; uint8_t r,g,b,a; };
 bool iniciar(const char* titulo);
 bool cuadro(Mando& m);                      // lee entrada; false = salir
-void presentar();
+void presentar(); int repetidos(); // refrescos de pantalla sin imagen nueva desde la ultima pregunta (solo Vita)
 void cerrar();
 void sinEspera();                           // pruebas: sin esperar a la pantalla
 double segundos();

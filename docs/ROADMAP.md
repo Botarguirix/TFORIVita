@@ -7,7 +7,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
 | Actividades: no queda ninguna conocida sin probar. (No hay comedor, sino dos cafeterías; las citas solo se han visto en diálogos y el único trabajo encontrado en el código es el del videoclub) | Jugar un rato en la consola y decir si se ve y se maneja bien | |
-| Bajar los tirones: 36-38 ms al guardar (antes 46-49, y ~90 al principio; lo que más pesa: pasar las tablas a texto, 8 ms), 37 ms de media al entrar en un lugar (máximo 49; al principio 64 y 93): queda montar la sala (~15 ms) y el primer dibujo (~5 ms) | Escuchar el sonido | |
+| Tirones al entrar y al guardar: ya no se ven (0 imágenes repetidas en pantalla en los recorridos medidos). Quedan fotogramas sueltos de 26-31 ms, que tapa la cola de la pantalla | Escuchar el sonido | |
 | Portada (LiveArea): en la .73 sale la genérica; falta mirarla tras reiniciar la consola (en TransistorVita, al reinstalar, el menú enseñaba la anterior hasta reiniciar). El icono ya se ve bien. | Subir relojes, si hiciera falta | |
 
 ## Hitos
@@ -26,6 +26,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2i | Clases (sala `rm_school_17`, forzada con `--llama`): 60 fps, un fotograma de 29 ms al entrar | ✅ |
 | H2j | Pesca (un lance entero), consola, solitario, bicicleta, ping-pong y trabajo del videoclub: 60 fps, un fotograma de 26-31 ms como mucho. Puestos a la fuerza (el aviso de `npc_id` del ping-pong era de eso: entrando por la mesa no sale) | ✅ |
 | H2k | Examen del sábado y notas en el tablón, clase de la mañana con la charla de después, ping-pong con un compañero y solitario de la azotea, dar leche al gato e investigar en casa: 60 fps, 0 errores; solo tirones al cambiar de lugar (26-42 ms). Objetos, día y hora puestos con `--llama` | ✅ |
+| H2l | Entrar en los 33 lugares, 5 escenas de la historia seguidas y guardar tres veces sin que la pantalla repita ninguna imagen (mandos automáticos) | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
 | H5 | Publicación: 0.1.2 (VPK público solo con el motor, arte propio) | ✅ |
@@ -37,6 +38,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | 23-12-2026 (tras la alpha, sin publicar) | `c841110148059bdf2612eeef496d38797034bd202c756e8c2c0a21e58f1ee5d6` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 60 en las actividades; sentarse al póquer, 91 ms (antes 271) | 444/222 | ✅ |
 | 24-12-2026 (0.1.1) | `cf67e97b1fb9e58778120ea36a8d40c1464f33664e3cc0ea447731974f260cc0` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar y continuar bien | 444/222 | ✅ |
 | 24-12-2026 (0.1.2) | `d8c60bd3f7ef4199c7798df8ec2066ea077a85fe132c5d4d7d0b5659d5b7bda7` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar 36-38 ms (antes 46-49); guardar y continuar bien | 444/222 | ✅ |
+| 24-12-2026 (tras 0.1.2, sin publicar) | `5415071621c3017f3aadf10e4debffef408dc7105608f1954ef8a68ada16f1c0` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares; peor entrada 31 ms (antes 46), guardar 24-27 ms (antes 36-38), 0 imágenes repetidas | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

@@ -34,6 +34,7 @@ bool cuadro(Mando& m){
     m.pulsado=b&~m.b; m.b=b; return true;
 }
 void presentar(){ static int n=0; if(sinRaton&&++n%60){ glFlush(); return; } SDL_GL_SwapWindow(W); }
+int repetidos(){ return 0; }
 void sinEspera(){ sinRaton=true; SDL_GL_SetSwapInterval(0); }
 void cerrar(){ SDL_Quit(); }
 double segundos(){ return SDL_GetPerformanceCounter()/(double)SDL_GetPerformanceFrequency(); }
