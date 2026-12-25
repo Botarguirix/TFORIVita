@@ -6,7 +6,7 @@ Es un motor propio que ejecuta el `data.win` **original** de la versión de Stea
 
 El repositorio contiene solo el motor y las herramientas: ni datos, ni código, ni arte, ni música del juego.
 
-## Estado: 0.1.2, sin una partida entera jugada por una persona
+## Estado: 0.1.3, sin una partida entera jugada por una persona
 Descarga: [Releases](https://github.com/Botarguirix/TFORIVita/releases). El VPK lleva solo el motor.
 
 - En una Vita real (PCH-1001, firmware 3.65) se ha visto: el prólogo entero hasta el día 2, guardar (automático y a mano), cerrar y continuar la partida, y los 33 lugares de la ciudad, a unos 60 fps. Las pruebas se hacen con mandos automáticos.

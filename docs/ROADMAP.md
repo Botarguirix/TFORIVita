@@ -29,7 +29,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2l | Entrar en los 33 lugares, 5 escenas de la historia seguidas y guardar tres veces sin que la pantalla repita ninguna imagen (mandos automáticos) | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
-| H5 | Publicación: 0.1.2 (VPK público solo con el motor, arte propio) | ✅ |
+| H5 | Publicación: 0.1.3 (VPK público solo con el motor, arte propio) | ✅ |
 
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
@@ -38,7 +38,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | 23-12-2026 (tras la alpha, sin publicar) | `c841110148059bdf2612eeef496d38797034bd202c756e8c2c0a21e58f1ee5d6` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 60 en las actividades; sentarse al póquer, 91 ms (antes 271) | 444/222 | ✅ |
 | 24-12-2026 (0.1.1) | `cf67e97b1fb9e58778120ea36a8d40c1464f33664e3cc0ea447731974f260cc0` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar y continuar bien | 444/222 | ✅ |
 | 24-12-2026 (0.1.2) | `d8c60bd3f7ef4199c7798df8ec2066ea077a85fe132c5d4d7d0b5659d5b7bda7` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar 36-38 ms (antes 46-49); guardar y continuar bien | 444/222 | ✅ |
-| 24-12-2026 (tras 0.1.2, sin publicar) | `5415071621c3017f3aadf10e4debffef408dc7105608f1954ef8a68ada16f1c0` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares; peor entrada 31 ms (antes 46), guardar 24-27 ms (antes 36-38), 0 imágenes repetidas | 444/222 | ✅ |
+| 24-12-2026 (0.1.3; medido con `5415…f1c0`, mismo motor y versión 0.1.2) | `33df4b81f2f5c50f44ed08c183ac7cebeb8831a0c57f087815905a6a456e531d` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares; peor entrada 31 ms (antes 46), guardar 24-27 ms (antes 36-38), 0 imágenes repetidas | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 
