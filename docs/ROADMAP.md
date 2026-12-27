@@ -8,6 +8,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 |---|---|---|
 | Actividades: no queda ninguna conocida sin probar. (No hay comedor, sino dos cafeterías; las citas solo se han visto en diálogos y el único trabajo encontrado en el código es el del videoclub) | Jugar un rato en la consola y decir si se ve y se maneja bien | |
 | Tirones al entrar y al guardar: ya no se ven (0 imágenes repetidas en pantalla en los recorridos medidos). Quedan fotogramas sueltos de 26-31 ms, que tapa la cola de la pantalla | Escuchar el sonido | |
+| Tirón suelto de 64-76 ms (casi todo dibujo, 3-4 imágenes repetidas), una vez por pasada larga el 27-12; no salía el 24-12 con el mismo motor. Sospecha: la pantalla al atenuarse por falta de botones | Decir si lo nota jugando | |
 | Portada (LiveArea): en la .73 sale la genérica; falta mirarla tras reiniciar la consola (en TransistorVita, al reinstalar, el menú enseñaba la anterior hasta reiniciar). El icono ya se ve bien. | Subir relojes, si hiciera falta | |
 
 ## Hitos
@@ -39,6 +40,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | 24-12-2026 (0.1.1) | `cf67e97b1fb9e58778120ea36a8d40c1464f33664e3cc0ea447731974f260cc0` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar y continuar bien | 444/222 | ✅ |
 | 24-12-2026 (0.1.2) | `d8c60bd3f7ef4199c7798df8ec2066ea077a85fe132c5d4d7d0b5659d5b7bda7` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar 36-38 ms (antes 46-49); guardar y continuar bien | 444/222 | ✅ |
 | 24-12-2026 (0.1.3; medido con `5415…f1c0`, mismo motor y versión 0.1.2) | `33df4b81f2f5c50f44ed08c183ac7cebeb8831a0c57f087815905a6a456e531d` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares; peor entrada 31 ms (antes 46), guardar 24-27 ms (antes 36-38), 0 imágenes repetidas | 444/222 | ✅ |
+| 27-12-2026 (0.1.3, el VPK publicado) | `33df4b81f2f5c50f44ed08c183ac7cebeb8831a0c57f087815905a6a456e531d` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares, peor entrada 32 ms; historia a 60; guardar 24-27 ms; continuar bien; 0 errores. Un tirón suelto de 64-76 ms en 3 de las pasadas largas, sin causa demostrada | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 
