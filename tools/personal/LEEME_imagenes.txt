@@ -1,0 +1,9 @@
+Pon aqui las que quieras cambiar (.png, .jpg, .jpeg o .bmp). Las que falten se quedan como estan.
+Cualquier tamano vale: se recortan por el centro y se ajustan.
+
+  icono   128 x 128   el circulo de la pantalla de inicio
+  carga   960 x 544   mientras arranca
+  boton   280 x 158   el boton de empezar
+  fondo   840 x 500   el fondo de la LiveArea
+
+Ejemplo: icono.png, fondo.jpg

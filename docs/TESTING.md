@@ -66,6 +66,20 @@ Todo parte de la partida del día 2 (`work/partidas/z6`), con `--mando "280=CUAD
 ## LiveArea personal
 `python tools/livearea_personal.py ICONO CARGA BOTON FONDO` la monta en `vita/sce_sys_personal/` (fuera de git). Se compila aparte: `cmake -S . -B build/personal ... -DARTE_PERSONAL=ON`. Con arte del juego, ese VPK no se publica.
 
+## Dos VPK desde la 0.1.4
+| VPK | Title ID | Qué hace |
+|---|---|---|
+| `musgo.vpk` (de jugar) | `TFRI00001` | No lee `prueba.txt`: nada automático. Es el que se publica |
+| `musgo_pruebas.vpk` (de pruebas) | `TFRI00002` | Lee `prueba.txt` y mantiene la pantalla encendida |
+
+Llevan el mismo `eboot.bin`; los distingue el archivo `pruebas.txt` de dentro. El registro empieza por `[version] VPK de jugar` o `de pruebas`. Comparten `ux0:data/tfori/`, así que la partida del usuario se aparta igual.
+
+## Herramienta del VPK personal
+- `python tools/personal/haz_paquete.py`: compila `VpkPersonal.exe` y deja el zip en `build/release/`. Se niega si el VPK lleva algo que no sea el motor y el arte del repositorio.
+- El registro dice `[datos] juego dentro del VPK` cuando usa los archivos de dentro. Para probarlo, `ux0:data/tfori/data.win` no debe existir: apartarlo con otro nombre, no borrarlo.
+- Casos que debe rechazar: otra versión del juego, carpeta sin `data.win`, motor anterior a la 0.1.4, VPK de pruebas, imagen dañada y falta del motor.
+- `GetConsoleProcessList` devuelve 0 si no hay consola: comparar con `==1` para saber si se abrió con doble clic; con `<2` se queda esperando una tecla.
+
 ## Ciclo en la Vita
 1. Permiso del usuario y turno: `../_VitaComun/guias/TURNOS_DE_VITAS.md`.
 2. `tools/va.sh system snapshot` → IP y `foreground`.

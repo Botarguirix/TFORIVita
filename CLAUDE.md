@@ -1,6 +1,6 @@
 # The friends of Ringo Ishikawa → PS Vita
 
-Hablar en **español** y con palabras sencillas. Estado y tareas: `docs/ROADMAP.md` (leerlo primero). Cifras y riesgos: `docs/VIABILIDAD.md`. Pruebas: `docs/TESTING.md`.
+Hablar en **español** y con palabras sencillas. Lo que está a medias: `docs/CHECKPOINT.md` (leerlo primero). Estado y tareas: `docs/ROADMAP.md`. Cifras y riesgos: `docs/VIABILIDAD.md`. Pruebas: `docs/TESTING.md`.
 Reglas y conocimiento comunes: `../_VitaComun/PROMPT_INICIO.md` y `../_VitaComun/conocimiento/00_INDICE.md` (leer las guías que apliquen). Herramientas: `../_VitaComun/HERRAMIENTAS.md`.
 
 ## Separación entre proyectos

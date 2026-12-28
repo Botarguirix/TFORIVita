@@ -49,6 +49,7 @@ std::string partida(const char* n){ if(const char* d=getenv("RM_PARTIDAS")) retu
 void carpeta(const std::string& r){ for(size_t i=1;i<=r.size();i++) if(i==r.size()||r[i]=='/'||r[i]=='\\') if(r[i-1]!=':'&&r[i-1]!='/') mkdir(r.substr(0,i).c_str()); }
 void ponTactil(int){}
 void registroAparte(){}
+bool dePruebas(){ return true; }
 std::string memoria(){ return ""; }
 bool captura(const char* f){ std::vector<uint8_t> p(960*544*4),q(p.size()); glReadPixels(0,0,960,544,GL_RGBA,GL_UNSIGNED_BYTE,p.data());
     for(int y=0;y<544;y++) memcpy(&q[y*3840],&p[(543-y)*3840],3840);

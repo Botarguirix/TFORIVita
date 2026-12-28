@@ -48,7 +48,9 @@ bool cuadro(Mando& m){
     auto e=[](uint8_t v){ return (v-127.5f)/127.5f; }; m.lx=e(c.lx); m.ly=e(c.ly); m.rx=e(c.rx); m.ry=e(c.ry);
     m.pulsado=b&~m.b; m.b=b; return true;
 }
-static int nPres=0; void presentar(){ nPres++; vglSwapBuffers(GL_FALSE); }
+bool dePruebas(){ static int v=-1; if(v<0){ SceIoStat st; v=sceIoGetstat("app0:pruebas.txt",&st)>=0; } return v; }
+// Los botones simulados no cuentan como botones: sin esto la consola apaga la pantalla y el juego se congela a mitad de la prueba
+static int nPres=0; void presentar(){ if(nPres++%60==0&&dePruebas()) sceKernelPowerTick(SCE_KERNEL_POWER_TICK_DEFAULT); vglSwapBuffers(GL_FALSE); }
 void sinEspera(){}
 int repetidos(){ static int u=0; int n=sceDisplayGetVcount()-nPres,d=n-u; u=n; return d; } /* refrescos sin imagen nueva; la cola puede variarlo en 1 o 2 */
 void cerrar(){ if(aparte) vuelcaReg(); sceKernelExitProcess(0); }

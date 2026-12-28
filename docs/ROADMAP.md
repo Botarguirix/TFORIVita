@@ -9,6 +9,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | Actividades: no queda ninguna conocida sin probar. (No hay comedor, sino dos cafeterías; las citas solo se han visto en diálogos y el único trabajo encontrado en el código es el del videoclub) | Jugar un rato en la consola y decir si se ve y se maneja bien | |
 | Tirones al entrar y al guardar: ya no se ven (0 imágenes repetidas en pantalla en los recorridos medidos). Quedan fotogramas sueltos de 26-31 ms, que tapa la cola de la pantalla | Escuchar el sonido | |
 | Tirón suelto de 64-76 ms (casi todo dibujo, 3-4 imágenes repetidas), una vez por pasada larga el 27-12; no salía el 24-12 con el mismo motor. Sospecha: la pantalla al atenuarse por falta de botones | Decir si lo nota jugando | |
+| Motor compartido con Fading Afternoon (ya enseña su primera escena en PC con este motor) y Arrest of a Stone Buddha: [estudio](MOTOR_COMPARTIDO.md) | Decidir dónde vive el motor | |
 | Portada (LiveArea): en la .73 sale la genérica; falta mirarla tras reiniciar la consola (en TransistorVita, al reinstalar, el menú enseñaba la anterior hasta reiniciar). El icono ya se ve bien. | Subir relojes, si hiciera falta | |
 
 ## Hitos
@@ -30,7 +31,15 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | H2l | Entrar en los 33 lugares, 5 escenas de la historia seguidas y guardar tres veces sin que la pantalla repita ninguna imagen (mandos automáticos) | ✅ |
 | H3 | Partida completa jugable de seguido, por una persona | ⬜ |
 | H4 | 50-60 fps medidos: tren, andén, 22 salas forzadas y los 33 lugares de la ciudad con la partida del día 2, a 58,6-60, y peleas de ciudad contra 2 y contra 4 a 60; la batalla del instituto, también a 60 | en parte ✅ |
-| H5 | Publicación: 0.1.3 (VPK público solo con el motor, arte propio) | ✅ |
+| H5 | Publicación: 0.1.4 (VPK público solo con el motor y arte propio, más la herramienta del VPK personal) | ✅ |
+
+## Reglas nuevas de publicación (28-12-2026)
+Guías 35 y 36 de VitaComun4Claude (en GitHub; la copia local va por detrás).
+- ✅ **Herramienta del VPK personal** (`tools/personal/`, `VpkPersonal.exe`): comprueba el SHA-256 del `data.win`, mete los originales sin convertir en el VPK del motor, admite 4 imágenes propias y dice qué lleva. Pide el motor 0.1.4, que busca el juego dentro del VPK si no está en `ux0:data/tfori/`. Probada en PC desde el zip, y su VPK arranca en la Vita con los datos de dentro, hasta el título a 59,9 fps ✅ (28-12). Sin probar en la Vita: jugar una partida con ese VPK, y las imágenes propias en la LiveArea.
+- 🖥️ **README** con el SHA-256 admitido, las dos formas de instalar y qué lleva cada VPK.
+- ✅ **Release 0.1.4** con el VPK público y el zip de la herramienta (28-12).
+- El usuario decidió el 28-12 publicar la 0.1.4 **con** los atajos nativos. La guía 35 dice que los atajos nativos que reescriben código del juego no se suben. `runner/atajos.cpp` y parte de `runner/dib.cpp` lo hacen para 3 scripts, y ya están en el repositorio y en el VPK público. Quitarlos devuelve tirones al entrar en lugares (medidas en «Atajos nativos»).
+- El VPK público ya sirve solo: ejecuta el `data.win` original copiado a la consola.
 
 ## Última build
 | Fecha | VPK (SHA-256) | RAM pico | VRAM pico | fps | Relojes | Estado |
@@ -41,6 +50,7 @@ Leyenda: ✅ visto en la Vita · 🟦 visto en Vita3K · 🖥️ solo en PC · �
 | 24-12-2026 (0.1.2) | `d8c60bd3f7ef4199c7798df8ec2066ea077a85fe132c5d4d7d0b5659d5b7bda7` | 40 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9-60 en los 33 lugares; guardar 36-38 ms (antes 46-49); guardar y continuar bien | 444/222 | ✅ |
 | 24-12-2026 (0.1.3; medido con `5415…f1c0`, mismo motor y versión 0.1.2) | `33df4b81f2f5c50f44ed08c183ac7cebeb8831a0c57f087815905a6a456e531d` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares; peor entrada 31 ms (antes 46), guardar 24-27 ms (antes 36-38), 0 imágenes repetidas | 444/222 | ✅ |
 | 27-12-2026 (0.1.3, el VPK publicado) | `33df4b81f2f5c50f44ed08c183ac7cebeb8831a0c57f087815905a6a456e531d` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares, peor entrada 32 ms; historia a 60; guardar 24-27 ms; continuar bien; 0 errores. Un tirón suelto de 64-76 ms en 3 de las pasadas largas, sin causa demostrada | 444/222 | ✅ |
+| 28-12-2026 (0.1.4: VPK de jugar y de pruebas, y busca el juego dentro del VPK) | jugar `90e087bde06b16c2bcdf0c701324a264ade61ef3f275f89ec2ec0afa44a6e312`, pruebas `b7110ae75165468194b85aa1deadf3f711fbd02b1f832e93588797066efecd86` | 39 MiB de montón + 36 MiB de vitaGL | 77 de 96 MiB | 59,9 en los 33 lugares; historia a 60; guardar y continuar bien; 0 errores, ningún fotograma de más de 31 ms y 0 imágenes repetidas tras el arranque | 444/222 | ✅ |
 
 Medidas en una PCH-1001 con firmware 3.65, DMR y CapUnlocker. Sonido: 0,1-0,9 ms por cada 21 ms de audio. Primer arranque: unos 55 s (prepara las imágenes una vez); los siguientes, unos 15 s.
 

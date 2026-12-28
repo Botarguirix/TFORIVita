@@ -1,0 +1,26 @@
+VPK PERSONAL DE THE FRIENDS OF RINGO ISHIKAWA PARA PS VITA
+==========================================================
+Hace TU VPK con TU copia del juego (Steam, build 24302590).
+No hay que instalar nada en el PC. Solo Windows.
+
+1. (Opcional) Pon tus imagenes en la carpeta "imagenes". Mira el LEEME de dentro.
+2. Arrastra la carpeta del juego encima de VpkPersonal.exe.
+   Si lo abres sin arrastrar nada, busca el juego en Steam.
+3. El VPK sale en la carpeta "personal". Instalalo con VitaShell.
+
+QUE LLEVA
+- El motor (el mismo que el VPK publico, TFORIVita-motor.vpk).
+- Tu data.win y tu options.ini, sin convertir. No hay que copiar nada mas.
+- Tus imagenes, si las pusiste. El programa te lo dice al acabar.
+
+EN LA VITA
+- Hace falta HENkaku o Enso y ur0:data/libshacccg.suprx.
+- El primer arranque tarda cerca de un minuto: prepara las imagenes una vez.
+- Sustituye al VPK publico y conserva tus partidas (ux0:data/tfori/partidas).
+- Si ya tenias data.win en ux0:data/tfori, se usa ese y el del VPK sobra:
+  borra data.win y options.ini de ahi para ahorrar espacio. No borres "partidas".
+
+NO COMPARTAS EL VPK PERSONAL: lleva el juego dentro.
+
+No es oficial ni esta afiliado con los autores del juego.
+Codigo y ayuda: https://github.com/Botarguirix/TFORIVita

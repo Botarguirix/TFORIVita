@@ -51,8 +51,8 @@ extern double gPrepT; void preparaTodo(); void informeDibujo(); void reiniciaFun
 int main(int n,char** v){ bool precarga=true; Lugares lug; Actividad act; std::string ruta,e; Recorre rec; int pasos=0,sala=0; const char* cap=nullptr; int cada=0,espia=-1; std::string guion,mira,rama; std::vector<Llamada> llamadas; int gp=0,g0=0,g1=0,gn=4; (void)cada;
 std::vector<std::string> ar;
 #ifdef __vita__
-    // prueba.txt (opcional): las mismas opciones que en PC, una por linea
-    (void)n;(void)v; ruta=guardado("data.win"); if(FILE* f=fopen(guardado("prueba.txt").c_str(),"r")){ static char l[8192]; while(fgets(l,sizeof l,f)){ std::string s=l; while(!s.empty()&&(unsigned char)s.back()<=32) s.pop_back(); if(!s.empty()) ar.push_back(s); } fclose(f); }
+    // prueba.txt (opcional, solo en el VPK de pruebas): las mismas opciones que en PC, una por linea
+    registro("[version] VPK de %s\n",dePruebas()?"pruebas":"jugar"); (void)n;(void)v; ruta=guardado("data.win"); /* VPK personal (tools/personal): lleva el juego dentro; manda el copiado a mano si lo hay */ if(FILE* f=fopen(ruta.c_str(),"rb")) fclose(f); else if(FILE* f=fopen(recurso("juego/data.win").c_str(),"rb")){ fclose(f); ruta=recurso("juego/data.win"); registro("[datos] juego dentro del VPK\n"); } if(FILE* f=dePruebas()?fopen(guardado("prueba.txt").c_str(),"r"):nullptr){ static char l[8192]; while(fgets(l,sizeof l,f)){ std::string s=l; while(!s.empty()&&(unsigned char)s.back()<=32) s.pop_back(); if(!s.empty()) ar.push_back(s); } fclose(f); }
 #else
     if(n<2){ puts("uso: musgo data.win [--pasos N] [--sala N] [--captura f.bmp]"); return 2; } ruta=v[1]; for(int i=2;i<n;i++) ar.push_back(v[i]);
 #endif
